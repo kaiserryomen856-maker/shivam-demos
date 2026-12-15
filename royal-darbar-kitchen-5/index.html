@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Darbar Kitchen · Luxury Dining &amp; QR Menu | Patna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    
+    :root {
+      --bg: #0A0A0C;
+      --surface: #131318;
+      --surface-alt: #1A1920;
+      --text: #F7F4EE;
+      --muted: #A8A29E;
+      --accent: #E69B3A;
+      --accent-ink: #120E04;
+      --line: rgba(212,175,55,0.24);
+      --hero-bg: #08080A;
+      --hero-text: #F7F4EE;
+      --hero-muted: #D6D3CD;
+      --badge-bg: rgba(212,175,55,0.16);
+      --badge-text: #FDE68A;
+      --hero-scrim: linear-gradient(180deg, rgba(8,8,10,0.45) 0%, rgba(8,8,10,0.88) 100%);
+      --fallback-grad: linear-gradient(135deg, #17141D 0%, #3E3114 100%);
+      --display-font: 'Playfair Display', Georgia, serif;
+      --body-font: 'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--body-font);
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 2; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 36px 20px 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    .agency-seal {
+      background: var(--badge-bg);
+      border: 1px solid var(--line);
+      color: var(--badge-text);
+    }
+    h1 {
+      font-family: var(--display-font);
+      font-size: clamp(2.15rem, 5vw, 3.65rem);
+      line-height: 1.03;
+      margin: 14px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    h2, h3 { font-family: var(--display-font); }
+    .hero-sub { color: var(--hero-muted); max-width: 580px; line-height: 1.62; font-size: 14.5px; }
+    .btn {
+      border-radius: 12px; padding: 11px 17px; font-weight: 700; font-size: 13px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+      justify-content: center; gap: 7px; border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-accent {
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.10); color: #FFFFFF; border-color: var(--line);
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 14px; }
+    .tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease; font-family: inherit;
+    }
+    .tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px;
+      background: rgba(255,255,255,0.05); color: var(--text); font-family: inherit; font-size: 13px;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(14,14,18,0.94); backdrop-filter: blur(14px); color: #fff;
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; border-top: 1.5px solid var(--accent); z-index: 50;
+    }
+    
+    html, body { max-width: 100%; overflow-x: hidden; }
+    img, svg { max-width: 100%; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .hero-anim { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .hero-anim.in { opacity: 1; transform: translateY(0); }
+    .tilt-card { position: relative; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease; will-change: transform; }
+    .tilt-card:hover { transform: translateY(-2px); }
+    .agency-seal {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.75px; text-transform: uppercase;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .editorial-photo-frame {
+      position: relative; overflow: hidden; border-radius: 22px;
+      background: var(--fallback-grad, linear-gradient(135deg, #1E1B18, #4A3728));
+      box-shadow: 0 24px 54px rgba(0,0,0,0.22);
+    }
+    .editorial-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+    }
+    .editorial-photo-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: var(--hero-scrim, linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.62) 100%));
+    }
+    .editorial-photo-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      color: #FFFFFF; font-size: 12px; font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+    }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.07) translate3d(-1%, -1%, 0); }
+    }
+    .hero-cinematic {
+      position: relative; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end;
+      padding: 56px 20px 44px;
+    }
+    .hero-cinematic-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-cinematic-bg img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurnsSlow 20s ease-in-out infinite alternate;
+    }
+    .hero-cinematic-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,12,0.42) 0%, rgba(10,10,12,0.88) 78%, rgba(10,10,12,0.98) 100%);
+    }
+    .gallery-strip {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; padding: 6px 2px 14px; scrollbar-width: none;
+    }
+    .gallery-strip::-webkit-scrollbar { display: none; }
+    .gallery-slide {
+      flex: 0 0 275px; scroll-snap-align: start; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--line, rgba(0,0,0,0.1)); background: var(--surface, #fff);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    }
+    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
+    .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stat-row {
+      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font-size: 13px;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+    }
+    /* Single compact 48x48px bottom-right FAB + Slide-Up Concierge Drawer */
+    .ask-bunny-fab {
+      position: fixed; right: 16px; bottom: 16px; z-index: 95;
+      width: 48px; height: 48px; min-width: 48px; max-width: 48px; min-height: 48px; max-height: 48px;
+      padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0B162C 0%, #15325B 100%);
+      color: #F8FAFC; border: 1.5px solid rgba(56, 189, 248, 0.72);
+      box-shadow: 0 12px 28px rgba(2, 13, 35, 0.42), 0 0 16px rgba(56, 189, 248, 0.24);
+      cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    body.has-sticky-bar .ask-bunny-fab { bottom: 72px; }
+    .ask-bunny-fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 16px 34px rgba(56, 189, 248, 0.42); }
+    .ask-bunny-panel {
+      position: fixed; right: 16px; bottom: 74px; z-index: 108;
+      width: min(370px, calc(100vw - 32px));
+      background: linear-gradient(160deg, #081122 0%, #0E1B33 100%);
+      color: #F8FAFC; border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58); display: none; flex-direction: column; overflow: hidden;
+      transform: translateY(12px); transition: transform 0.22s ease;
+    }
+    body.has-sticky-bar .ask-bunny-panel { bottom: 130px; }
+    .ask-bunny-panel.open { display: flex; transform: translateY(0); }
+    .ask-bunny-hdr {
+      padding: 13px 16px; background: rgba(15, 23, 42, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ask-bunny-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .ask-bunny-reply {
+      padding: 11px 13px; border-radius: 12px; background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22); font-size: 12.5px; line-height: 1.55; color: #E2E8F0;
+      min-height: 64px;
+    }
+    .ask-bunny-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .ask-bunny-chip {
+      border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 600;
+      background: rgba(56, 189, 248, 0.14); color: #BAE6FD; border: 1px solid rgba(56, 189, 248, 0.36);
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .ask-bunny-chip:hover { background: rgba(56, 189, 248, 0.26); color: #ffffff; }
+    .ask-bunny-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 12.5px; text-decoration: none;
+      background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32); border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .ask-bunny-cta.secondary {
+      background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;
+    }
+    .ask-bunny-cta:hover { filter: brightness(1.06); }
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.58); backdrop-filter: blur(6px);
+      display: none; justify-content: flex-end; z-index: 105;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: min(420px, 100%); height: 100%; background: #ffffff; color: #16181D;
+      padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: -16px 0 42px rgba(0,0,0,0.28); overflow-y: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .hero-anim { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .tilt-card { transform: none !important; }
+      .editorial-photo-frame img, .hero-cinematic-bg img { animation: none !important; }
+    }
+    .dpdp-consent {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 10px 12px;
+      border-radius: 10px; background: rgba(15, 23, 42, 0.04); border: 1px solid rgba(15, 23, 42, 0.14);
+      font-size: 12px; line-height: 1.45; cursor: pointer;
+    }
+    body.dark-theme .dpdp-consent {
+      background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.18); color: #CBD5E1;
+    }
+    .dpdp-consent.error { border-color: #dc2626; background: rgba(220, 38, 38, 0.08); }
+    .dpdp-consent input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; accent-color: #15803d; cursor: pointer; }
+    .dpdp-err { display: none; color: #b91c1c; font-size: 12px; font-weight: 600; margin-top: 6px; }
+    .dpdp-err.show { display: block; }
+    .compliance-footer {
+      margin-top: 38px; padding: 20px 18px 26px; border-top: 1px solid var(--line, rgba(15, 23, 42, 0.12));
+      color: var(--muted, #64748b); font-size: 11.5px; line-height: 1.55;
+    }
+    .compliance-footer .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    .footer-editorial-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .footer-inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .legal-link-btn {
+      background: transparent; color: inherit; border: none; padding: 0; font: inherit;
+      font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .legal-link-btn:hover { opacity: 0.78; }
+    .legal-modal-bg {
+      position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .legal-modal-bg.open { display: flex; }
+    .legal-modal {
+      width: min(620px, 100%); max-height: 82vh; overflow-y: auto; background: #ffffff; color: #111827;
+      border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+    }
+    .cookie-banner {
+      position: fixed; left: 16px; bottom: 16px; z-index: 90; max-width: calc(100vw - 90px);
+      background: rgba(15, 23, 42, 0.92); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 999px; padding: 7px 12px; box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+      font-size: 11px; line-height: 1.3; backdrop-filter: blur(12px);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    body.has-sticky-bar .cookie-banner { bottom: 72px; }
+    .cookie-banner.hidden { display: none; }
+    .cookie-actions { display: inline-flex; gap: 6px; align-items: center; }
+    .cookie-btn { border: none; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .cookie-btn.accept { background: #10b981; color: #052e16; }
+    .cookie-btn.essential { background: rgba(255,255,255,0.14); color: #f8fafc; }
+    @media (max-width: 640px) {
+      .cookie-banner { left: 12px; right: 74px; max-width: none; border-radius: 12px; padding: 8px 10px; }
+      .ask-bunny-fab { right: 14px; bottom: 14px; }
+      body.has-sticky-bar .ask-bunny-fab { bottom: 70px; }
+      .ask-bunny-panel { right: 14px; left: 14px; width: auto; bottom: 72px; }
+      body.has-sticky-bar .ask-bunny-panel { bottom: 128px; }
+      .sticky-bar { padding: 10px 12px; font-size: 12px; }
+      .sticky-bar .btn { padding: 9px 12px; font-size: 12px; }
+    }
+
+
+    .section { padding: 28px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .section-title { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.08; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+    .dish { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
+    .dish-visual { height: 168px; position: relative; overflow: hidden; background: var(--fallback-grad); }
+    .dish-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dish-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,15,18,0.82); color: #FDE68A; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px); }
+    .dish-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .dish h3 { font-size: 16.5px; font-weight: 700; font-family: var(--body-font); }
+    .price { font-weight: 700; color: var(--accent); font-size: 16px; }
+    .veg-dot, .nonveg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+    .veg-dot { border: 1.5px solid #15803d; background: #15803d; }
+    .nonveg-dot { border: 1.5px solid #b91c1c; background: #b91c1c; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 14px; }
+  </style>
+</head>
+<body class="has-sticky-bar dark-theme">
+  
+  <header class="hero hero-cinematic">
+    <div class="hero-cinematic-bg hero-parallax">
+      <img src="https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Royal Darbar Kitchen — Signature Dining &amp; Kitchen Craft" onerror="this.style.display='none'" />
+    </div>
+    <div class="wrap" style="position:relative;z-index:2;width:100%;">
+      <div style="max-width:680px;">
+        <div class="hero-anim" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="agency-seal">Crafted exclusively for Royal Darbar Kitchen</span><span class="agency-seal" style="opacity:0.88;">Zero-Commission QR Menu</span></div>
+        <h1 class="hero-anim">Royal Darbar Kitchen</h1>
+        <p class="hero-anim hero-sub">Elevated dining &amp; chef hospitality in Patna. Guests scan your table QR, filter Veg or signature picks, reserve tables, or send direct WhatsApp orders cleanly.</p>
+        <div class="stat-row hero-anim"><span class="stat-pill">&#9733; <span class="stat-count" data-target="4.7" data-decimals="1">4.7</span> (<span class="stat-count" data-target="210" data-decimals="0">210</span>+ Reviews)</span><span class="stat-pill">Fraser Road, Patna</span><span class="stat-pill">9431011122</span></div>
+        <div class="hero-anim" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-accent" href="#menu">Explore QR Menu</a><a class="btn btn-ghost" href="http://127.0.0.1:8787/demos/royal-darbar-kitchen-5/audit_card.html">View Free Audit</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/Royal+Darbar+Kitchen+Patna" target="_blank" rel="noopener">Google Maps</a></div>
+      </div>
+      
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">From Our Kitchen &amp;amp; Roastery</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Artisan Espresso &amp;amp; Roasts" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Artisan Espresso &amp;amp; Roasts</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Single-origin craft &amp;amp; cold brews</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Chef Brunch &amp;amp; Lounge" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Chef Brunch &amp;amp; Lounge</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Freshly plated starters &amp;amp; sourdough</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Zafrani Dum Biryani" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Zafrani Dum Biryani</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Aged basmati saffron aroma</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heritage Clay-Pot Feast" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Heritage Clay-Pot Feast</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Slow-simmered royal classics</div></figcaption></figure></div></section>
+    <section id="menu" class="section reveal">
+      <div class="section-head">
+        <div>
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:0.8px;color:var(--accent);text-transform:uppercase;">Table Scan Menu</span>
+          <h2 class="section-title">Chef&apos;s Signature Selections</h2>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="openDrawer()">Open Concierge Drawer</button>
+      </div>
+      <div class="tabs" id="cat-tabs">
+        <button type="button" class="tab active" onclick="filterMenu('all', this)">All Specials</button>
+        <button type="button" class="tab" onclick="filterMenu('starters', this)">Starters &amp; Tandoor</button>
+        <button type="button" class="tab" onclick="filterMenu('mains', this)">Royal Mains</button>
+        <button type="button" class="tab" onclick="filterMenu('beverages', this)">Artisan Drinks</button>
+        <button type="button" class="tab" onclick="toggleVeg(this)" id="veg-btn">Pure Veg: OFF</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section id="book-table" class="section reveal">
+      <div class="card tilt-card">
+        <span style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.6px;">Zero Commission Direct Reservations</span>
+        <h2 class="section-title" style="margin:4px 0 6px;">Instant Table &amp; Banquet Booking</h2>
+        <p style="font-size:13px;color:var(--muted);">Guests book directly with your host desk — zero third-party aggregator cuts.</p>
+        <div class="form-grid">
+          <input id="bk-name" placeholder="Guest Name" />
+          <input id="bk-guests" type="number" min="1" max="40" value="4" placeholder="Guests" />
+          <input id="bk-time" type="time" value="20:00" />
+          <button type="button" class="btn btn-accent" onclick="bookTable()">Confirm on WhatsApp</button>
+        </div>
+        <label class="dpdp-consent" for="dpdp-rest"><input type="checkbox" id="dpdp-rest" /><span>I consent to <strong>Royal Darbar Kitchen</strong> processing my minimal inquiry details solely to respond to this request under the Digital Personal Data Protection (DPDP) Act, 2023 (<a href="javascript:void(0)" onclick="openLegalModal('privacy')" style="color:inherit;text-decoration:underline;">Privacy Policy</a>).</span></label><div id="dpdp-rest-err" class="dpdp-err">Please tick the DPDP Act consent checkbox before continuing.</div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="compliance-footer">
+    <div class="wrap">
+      <div class="footer-editorial-row">
+        <div class="footer-inline-links">
+          <span>Concept Preview Demo</span>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">Privacy</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">DPDP Compliance</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
+        </div>
+        <div style="opacity:0.85;">Crafted exclusively for <strong>Royal Darbar Kitchen</strong></div>
+      </div>
+      <div style="margin-top:6px;opacity:0.74;font-size:11px;">
+        Address: Fraser Road, Patna, Patna &middot; Contact: 9431011122 &middot; Grievance Officer: Royal Darbar Kitchen Desk (9431011122) &middot; Prices exclude applicable GST; subject to client approval before launch.
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent">
+    <span>Essential storage only.</span>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn essential" onclick="setCookieConsent('essential')">Essential Only</button>
+      <button type="button" class="cookie-btn accept" onclick="setCookieConsent('accepted')">Accept Cookies</button>
+      <button type="button" class="cookie-btn essential" onclick="openLegalModal('privacy')">Privacy Policy</button>
+    </div>
+  </div>
+
+  <div id="legal-modal-bg" class="legal-modal-bg" onclick="if(event.target===this) closeLegalModal()">
+    <div class="legal-modal" role="dialog" aria-modal="true" aria-label="Compliance Policies">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:10px;margin-bottom:14px;">
+        <strong style="font-size:17px;">Royal Darbar Kitchen — Legal &amp; DPDP Disclosures</strong>
+        <button type="button" onclick="closeLegalModal()" style="border:none;background:#111827;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;">Close</button>
+      </div>
+      <div id="legal-privacy" class="legal-section">
+        <h4 style="margin-bottom:8px;">Privacy Policy (DPDP Act, 2023)</h4>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">Royal Darbar Kitchen (Fraser Road, Patna, Patna) collects only minimal booking or inquiry details voluntarily entered by you to coordinate your appointment, table, room, or consultation via direct WhatsApp or venue desk. Data is never sold to third parties. To withdraw consent or request erasure, contact the Grievance Officer at Royal Darbar Kitchen Compliance Desk on 9431011122 or visit Fraser Road, Patna, Patna.</p>
+      </div>
+      <div id="legal-terms" class="legal-section" style="display:none;">
+        <h4 style="margin-bottom:8px;">Terms &amp; Conditions</h4>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">All displayed rates, timings, and menu or service items on this Concept Preview Demo for Royal Darbar Kitchen are indicative and subject to client approval before public launch. Applicable local taxes (GST) and service policies are communicated transparently before billing. Governed by applicable laws of India (Patna jurisdiction).</p>
+      </div>
+      <div id="legal-refund" class="legal-section" style="display:none;">
+        <h4 style="margin-bottom:8px;">Refund &amp; Cancellation Policy</h4>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">Reservations or appointments confirmed directly with Royal Darbar Kitchen (9431011122) may be rescheduled or cancelled free of charge with prior notice per the venue&apos;s standard booking window. Pre-paid deposits (if applicable) are refunded transparently within 5–7 business days to the original payment method without hidden deductions.</p>
+      </div>
+    </div>
+  </div>
+  
+  <button type="button" id="ask-bunny-trigger" class="ask-bunny-fab" onclick="toggleBunnyWidget()" aria-label="Ask Bunny AI — Price &amp; Setup" title="Ask Bunny AI — Price &amp; Setup">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/>
+    </svg>
+  </button>
+
+  <div id="ask-bunny-panel" class="ask-bunny-panel" role="dialog" aria-label="Ask Bunny AI Assistant">
+    <div class="ask-bunny-hdr">
+      <div>
+        <div style="font-size:13.5px;font-weight:700;color:#F8FAFC;">Ask Bunny AI &mdash; Price &amp; Setup</div>
+        <div style="font-size:10.5px;color:#7DD3FC;">Luxury Website + QR Menu &middot; Zero-Tracking Concierge</div>
+      </div>
+      <button type="button" onclick="toggleBunnyWidget(false)" aria-label="Close Concierge" style="border:none;background:rgba(255,255,255,0.12);color:#F8FAFC;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">&times;</button>
+    </div>
+    <div class="ask-bunny-body">
+      <div id="ask-bunny-reply" class="ask-bunny-reply" data-biz="Royal Darbar Kitchen" data-offer="Luxury Website + QR Menu">
+        Namaste! <strong>Royal Darbar Kitchen</strong> ke <strong>Luxury Website + QR Menu</strong> preview ke baare mein tap karke instant Hinglish/English details jaanein ya seedhe WhatsApp par book karein:
+      </div>
+      <div class="ask-bunny-chips">
+        <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('pricing')">Pricing</button>
+        <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('setup')">Setup Time</button>
+        <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('updates')">Menu/Batch Updates</button>
+        <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('support')">Monthly Support</button>
+      </div>
+      <a class="ask-bunny-cta" href="https://wa.me/919431011122?text=Hi+Royal+Darbar+Kitchen%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
+        Direct WhatsApp Booking &rarr;
+      </a>
+      <a class="ask-bunny-cta secondary" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+Royal+Darbar+Kitchen+%28Patna%29+se+hain.+Hume+%27Luxury+Website+%2B+QR+Menu%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
+        Haan, Banwana Hai &mdash; WhatsApp Boss
+      </a>
+      <div style="font-size:10px;color:#94A3B8;text-align:center;">
+        100% browser-side assistant &middot; No personal data stored without your DPDP consent.
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="sticky-bar">
+    <div><strong id="cart-summary">0 items · ₹0</strong> <span style="font-size:12px;color:#CBD5E1;">Direct table bag</span></div>
+    <button type="button" class="btn btn-accent" onclick="openDrawer()">Review Order</button>
+  </div>
+
+  <div class="drawer-backdrop" id="concierge-drawer" onclick="if(event.target===this) closeDrawer()">
+    <div class="drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb;padding-bottom:12px;">
+          <h3 style="font-size:24px;">Royal Darbar Kitchen Concierge</h3>
+          <button type="button" class="btn" style="padding:6px 11px;background:#111827;color:#fff;" onclick="closeDrawer()">Close</button>
+        </div>
+        <div id="drawer-items" style="margin-top:16px;font-size:14px;line-height:1.6;">Add dishes from the QR Menu to preview your direct WhatsApp order.</div>
+      </div>
+      <a class="btn btn-accent" id="wa-order-btn" style="width:100%;margin-top:20px;background:#15803d;color:#fff;" href="https://wa.me/919431011122?text=Hi%20Royal+Darbar+Kitchen%2C%20I%20would%20like%20to%20order%20from%20your%20QR%20Menu." target="_blank">Send Direct Order on WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, cat: 'starters', veg: true, tag: 'Bestseller', name: 'Charred Paneer Tikka Angara', desc: 'Smoked cottage cheese, saffron marinade & mint emulsion', price: 310, img: 'https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 2, cat: 'starters', veg: false, tag: 'Chef Pick', name: 'Murgh Malai Seekh Platter', desc: 'Creamy cardamom grilled skewers served on sizzler cast iron', price: 360, img: 'https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 3, cat: 'mains', veg: true, tag: 'Signature', name: 'Dal Heritage 24-Hour Makhani', desc: 'Slow-simmered black lentils finished with churned white butter & naan', price: 340, img: 'https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 4, cat: 'mains', veg: false, tag: 'Royal Feast', name: 'Awadhi Zafrani Dum Biryani', desc: 'Aged basmati saffron rice, burani raita & roasted mirch salan', price: 430, img: 'https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 5, cat: 'beverages', veg: true, tag: 'Refresher', name: 'Artisan Pour-Over & Saffron Latte', desc: 'Single-origin specialty brew or spiced saffron house cold elixir', price: 180, img: 'https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200' }
+    ];
+    let activeCat = 'all', vegOnly = false, cart = {};
+    function openDrawer() { document.getElementById('concierge-drawer').classList.add('open'); }
+    function closeDrawer() { document.getElementById('concierge-drawer').classList.remove('open'); }
+    function filterMenu(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('#cat-tabs .tab:not(#veg-btn)').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMenu();
+    }
+    function toggleVeg(btn) {
+      vegOnly = !vegOnly;
+      btn.textContent = `Pure Veg: ${vegOnly ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('active', vegOnly);
+      renderMenu();
+    }
+    function addDish(id) { cart[id] = (cart[id] || 0) + 1; updateCart(); renderMenu(); }
+    function updateCart() {
+      let count = 0, total = 0, lines = [];
+      ITEMS.forEach(i => { if (cart[i.id]) { count += cart[i.id]; total += cart[i.id] * i.price; lines.push(`${cart[i.id]}x ${i.name} (₹${cart[i.id]*i.price})`); } });
+      document.getElementById('cart-summary').textContent = `${count} items · ₹${total}`;
+      document.getElementById('drawer-items').innerHTML = lines.length
+        ? lines.map(l => `<div style="padding:8px 0;border-bottom:1px solid #eee;">${l}</div>`).join('') + `<div style="margin-top:12px;font-weight:700;font-size:17px;">Total: ₹${total}</div>`
+        : 'Add dishes from the QR Menu to preview your direct WhatsApp order.';
+      const msg = lines.length ? `Hi Royal Darbar Kitchen, QR Menu Order: ${lines.join(', ')} | Total ₹${total}` : `Hi Royal Darbar Kitchen, I saw your QR Menu and want to place an order.`;
+      document.getElementById('wa-order-btn').href = `https://wa.me/919431011122?text=${encodeURIComponent(msg)}`;
+    }
+    function bookTable() {
+      if (!requireDpdpConsent('dpdp-rest', 'dpdp-rest-err')) return;
+      const nm = document.getElementById('bk-name').value || 'Guest';
+      const gs = document.getElementById('bk-guests').value || '2';
+      const tm = document.getElementById('bk-time').value || '20:00';
+      const msg = `Hi Royal Darbar Kitchen, table reservation request for ${nm} (${gs} guests) at ${tm}.`;
+      window.open(`https://wa.me/919431011122?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function renderMenu() {
+      const list = ITEMS.filter(i => (activeCat === 'all' || i.cat === activeCat) && (!vegOnly || i.veg));
+      document.getElementById('menu-grid').innerHTML = list.map(i => `
+        <article class="dish tilt-card">
+          <div class="dish-visual">
+            <img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.style.display='none'" />
+            <span class="dish-badge">${i.tag}</span>
+          </div>
+          <div class="dish-body">
+            <div class="dish-top">
+              <div><h3><span class="${i.veg ? 'veg-dot' : 'nonveg-dot'}"></span>${i.name}</h3><p style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;">${i.desc}</p></div>
+              <span class="price">₹${i.price}</span>
+            </div>
+            <button type="button" class="btn btn-accent" onclick="addDish(${i.id})">${cart[i.id] ? `In Order (${cart[i.id]}) +` : '+ Add to QR Order'}</button>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderMenu();
+    
+  (function(){
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroEls = document.querySelectorAll('.hero-anim');
+    const els = document.querySelectorAll('.reveal');
+    const forceVisible = () => {
+      heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
+      els.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
+    };
+
+    function animateCounters() {
+      if (reduced) return;
+      document.querySelectorAll('.stat-count').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target') || '0');
+        const dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        if (!target || isNaN(target)) return;
+        const start = performance.now();
+        const dur = 850;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * eased).toFixed(dec);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(dec);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function initGsapMotion() {
+      if (reduced || typeof window.gsap === 'undefined') return false;
+      try {
+        const gsap = window.gsap;
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(window.ScrollTrigger);
+        }
+        if (heroEls.length) {
+          gsap.fromTo(heroEls, { y: 20, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            onComplete: () => heroEls.forEach(el => el.classList.add('in'))
+          });
+        }
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          document.querySelectorAll('.hero-parallax img').forEach(img => {
+            gsap.to(img, {
+              yPercent: 7, ease: 'none',
+              scrollTrigger: { trigger: img.closest('header') || img, start: 'top top', end: 'bottom top', scrub: true }
+            });
+          });
+          els.forEach((el, idx) => {
+            gsap.fromTo(el, { y: 22, opacity: 0 }, {
+              y: 0, opacity: 1, duration: 0.62, delay: Math.min((idx % 3) * 0.06, 0.18), ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+              onComplete: () => el.classList.add('in')
+            });
+          });
+        } else {
+          forceVisible();
+        }
+        animateCounters();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    if (reduced || !('IntersectionObserver' in window)) {
+      forceVisible();
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, idx) => {
+          if (e.isIntersecting) {
+            e.target.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      els.forEach(el => io.observe(el));
+      heroEls.forEach(el => io.observe(el));
+      window.addEventListener('DOMContentLoaded', () => {
+        if (!initGsapMotion()) {
+          heroEls.forEach(el => el.classList.add('in'));
+          animateCounters();
+        }
+      });
+      setTimeout(forceVisible, 650);
+    }
+  })();
+
+    
+  function openLegalModal(section) {
+    const bg = document.getElementById('legal-modal-bg');
+    if (!bg) return;
+    document.querySelectorAll('.legal-section').forEach(el => { el.style.display = 'none'; });
+    const target = document.getElementById('legal-' + section);
+    if (target) target.style.display = 'block';
+    bg.classList.add('open');
+  }
+  function closeLegalModal() {
+    const bg = document.getElementById('legal-modal-bg');
+    if (bg) bg.classList.remove('open');
+  }
+  function setCookieConsent(choice) {
+    try { localStorage.setItem('bunny_demo_cookie_consent', choice); } catch (_) {}
+    const banner = document.getElementById('cookie-consent-banner');
+    if (banner) banner.classList.add('hidden');
+  }
+  (function initCookieBanner() {
+    try {
+      if (localStorage.getItem('bunny_demo_cookie_consent')) {
+        const b = document.getElementById('cookie-consent-banner');
+        if (b) b.classList.add('hidden');
+      }
+    } catch (_) {}
+  })();
+  function requireDpdpConsent(checkboxId, errId) {
+    const cb = document.getElementById(checkboxId);
+    const err = document.getElementById(errId);
+    if (!cb || cb.checked) {
+      if (cb && cb.closest('.dpdp-consent')) cb.closest('.dpdp-consent').classList.remove('error');
+      if (err) err.classList.remove('show');
+      return true;
+    }
+    if (cb.closest('.dpdp-consent')) cb.closest('.dpdp-consent').classList.add('error');
+    if (err) err.classList.add('show');
+    cb.focus();
+    return false;
+  }
+  function toggleBunnyWidget(forceState) {
+    const p = document.getElementById('ask-bunny-panel');
+    if (!p) return;
+    if (typeof forceState === 'boolean') {
+      p.classList.toggle('open', forceState);
+    } else {
+      p.classList.toggle('open');
+    }
+  }
+  function askBunnyTopic(topicKey) {
+    const box = document.getElementById('ask-bunny-reply');
+    if (!box) return;
+    const biz = box.getAttribute('data-biz') || 'your business';
+    const offer = box.getAttribute('data-offer') || 'Custom Digital Solution';
+    const answers = {
+      pricing: `<strong>${biz} — ${offer} Pricing:</strong> Transparent starter setup starts at &#8377;4,999–&#8377;9,999 (one-time) + optional &#8377;1,999/month growth retainer (excl. applicable GST, zero hidden charges).`,
+      setup: `<strong>48-Hour Rapid Launch:</strong> Aapka complete mobile-first site, QR menu/booking flow aur WhatsApp desk sirf 48 hours mein live ho jata hai — bina aapka kaam roke.`,
+      updates: `<strong>Easy Menu / Batch Updates:</strong> Price badalna ho, naya dish/batch add karna ho ya offer lagana ho — bas WhatsApp pe ek message bhejiye, same-day update ho jayega.`,
+      support: `<strong>Monthly Growth Support:</strong> Google Maps profile optimization, festive promo banners, 24/7 uptime check, DPDP compliance check &amp; Reels pack included rehta hai.`
+    };
+    box.innerHTML = answers[topicKey] || answers.pricing;
+  }
+
+  </script>
+</body>
+</html>
