@@ -48,7 +48,8 @@
       border-bottom: 1px solid var(--line);
     }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
-    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-grid-magazine { grid-template-columns: 1fr 1.05fr; }
+    @media (max-width: 820px) { .hero-grid, .hero-grid-magazine { grid-template-columns: 1fr; } }
     .agency-seal {
       background: var(--badge-bg);
       border: 1px solid var(--line);
@@ -425,7 +426,7 @@
         Direct WhatsApp Booking &rarr;
       </a>
       <a class="ask-bunny-cta secondary" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+Pataliputra+Smile+Studio+%28Patna%29+se+hain.+Hume+%27Appointment+%26+Slot+Booking%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
-        Haan, Banwana Hai &mdash; WhatsApp Boss
+        Talk to Founder / WhatsApp Booking
       </a>
       <div style="font-size:10px;color:#94A3B8;text-align:center;">
         100% browser-side assistant &middot; No personal data stored without your DPDP consent.
@@ -531,12 +532,26 @@
       }, { threshold: 0.05 });
       els.forEach(el => io.observe(el));
       heroEls.forEach(el => io.observe(el));
-      window.addEventListener('DOMContentLoaded', () => {
+      const runMotion = () => {
         if (!initGsapMotion()) {
-          heroEls.forEach(el => el.classList.add('in'));
+          heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; });
           animateCounters();
         }
-      });
+      };
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', runMotion);
+      } else {
+        runMotion();
+      }
+      setTimeout(() => {
+        heroEls.forEach(el => {
+          if (parseFloat(getComputedStyle(el).opacity || '1') < 0.2) {
+            el.classList.add('in');
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          }
+        });
+      }, 350);
       setTimeout(forceVisible, 650);
     }
   })();
