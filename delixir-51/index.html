@@ -3,86 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>delixir · Luxury Hair, Bridal &amp; Spa Atelier | Patna</title>
+  <title>delixir · Parisian Obsidian &amp; Champagne Gold | Patna</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <style>
-    :root { --cream: #FAF6F1; --paper: #FFFFFF; --espresso: #291A14; --terra: #9A3412; --rose: #C2410C; --line: #E7D9CD; }
+    
+    :root {
+      --bg: #0A0A0C;
+      --surface: #131318;
+      --surface-alt: #1A1920;
+      --text: #F7F4EE;
+      --muted: #A8A29E;
+      --accent: #D4AF37;
+      --accent-ink: #120E04;
+      --line: rgba(212,175,55,0.24);
+      --hero-bg: #08080A;
+      --hero-text: #F7F4EE;
+      --hero-muted: #D6D3CD;
+      --badge-bg: rgba(212,175,55,0.16);
+      --badge-text: #FDE68A;
+      --hero-scrim: linear-gradient(180deg, rgba(8,8,10,0.45) 0%, rgba(8,8,10,0.88) 100%);
+      --fallback-grad: linear-gradient(135deg, #17141D 0%, #3E3114 100%);
+      --display-font: 'Playfair Display', Georgia, serif;
+      --body-font: 'DM Sans', system-ui, sans-serif;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--cream); color: var(--espresso); padding-bottom: 88px; font-variant-numeric: tabular-nums; }
-    .hero { background: linear-gradient(155deg, #24120D 0%, #432016 100%); color: #FAF6F1; padding: 40px 20px 44px; border-bottom: 3px solid #D97706; }
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; align-items: center; }
-    @media (max-width: 780px) { .hero-grid { grid-template-columns: 1fr; } }
-    .agency-seal { background: rgba(217,119,6,0.2); border: 1px solid rgba(251,191,36,0.45); color: #FDE68A; }
-    h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 12px 0 10px; line-height: 1.02; }
-    .tier-bar { display: inline-flex; gap: 6px; padding: 5px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; margin: 20px 0 14px; }
-    .tier-btn { border: none; background: transparent; padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--espresso); cursor: pointer; }
-    .tier-btn.active { background: var(--terra); color: #fff; }
-    .ritual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; box-shadow: 0 10px 26px rgba(41,26,20,0.05); }
-    .btn { background: var(--terra); color: #fff; border: none; border-radius: 11px; padding: 11px 16px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-    input, select { width: 100%; padding: 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); font-family: inherit; }
+    body {
+      font-family: var(--body-font);
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; position: relative; z-index: 2; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 36px 20px 44px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center; }
+    .hero-grid-magazine { grid-template-columns: 1fr 1.05fr; }
+    @media (max-width: 820px) { .hero-grid, .hero-grid-magazine { grid-template-columns: 1fr; } }
+    .agency-seal {
+      background: var(--badge-bg);
+      border: 1px solid var(--line);
+      color: var(--badge-text);
+    }
+    h1 {
+      font-family: var(--display-font);
+      font-size: clamp(2.15rem, 5vw, 3.65rem);
+      line-height: 1.03;
+      margin: 14px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    h2, h3 { font-family: var(--display-font); }
+    .hero-sub { color: var(--hero-muted); max-width: 580px; line-height: 1.62; font-size: 14.5px; }
+    .btn {
+      border-radius: 12px; padding: 11px 17px; font-weight: 700; font-size: 13px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+      justify-content: center; gap: 7px; border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-accent {
+      background: var(--accent); color: var(--accent-ink);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.10); color: #FFFFFF; border-color: var(--line);
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.34);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 14px; }
+    .tab {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.18s ease; font-family: inherit;
+    }
+    .tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    input, select {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px;
+      background: rgba(255,255,255,0.05); color: var(--text); font-family: inherit; font-size: 13px;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(14,14,18,0.94); backdrop-filter: blur(14px); color: #fff;
+      padding: 10px 18px; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; border-top: 1.5px solid var(--accent); z-index: 50;
+    }
     
     html, body { max-width: 100%; overflow-x: hidden; }
     img, svg { max-width: 100%; }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
     .reveal.in { opacity: 1; transform: translateY(0); }
-    .tilt-card { position: relative; transform-style: preserve-3d; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease; will-change: transform; }
-    .tilt-card::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.16), transparent 62%);
-      opacity: 0; transition: opacity 0.22s ease;
-    }
-    .tilt-card:hover::after { opacity: 1; }
+    .hero-anim { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .hero-anim.in { opacity: 1; transform: translateY(0); }
+    .tilt-card { position: relative; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease; will-change: transform; }
+    .tilt-card:hover { transform: translateY(-2px); }
     .agency-seal {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.75px; text-transform: uppercase;
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
-    .wa-float {
-      position: fixed; right: 20px; bottom: 76px; z-index: 60;
-      display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border-radius: 999px;
-      background: #15803d; color: #ffffff; font-weight: 700; font-size: 12.5px; text-decoration: none;
-      box-shadow: 0 14px 32px rgba(21,128,61,0.38); border: 1px solid rgba(255,255,255,0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .editorial-photo-frame {
+      position: relative; overflow: hidden; border-radius: 22px;
+      background: var(--fallback-grad, linear-gradient(135deg, #1E1B18, #4A3728));
+      box-shadow: 0 24px 54px rgba(0,0,0,0.22);
     }
-    body.has-sticky-bar .wa-float { bottom: 132px; }
-    .wa-float:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 36px rgba(21,128,61,0.48); }
+    .editorial-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+    }
+    .editorial-photo-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: var(--hero-scrim, linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.62) 100%));
+    }
+    .editorial-photo-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      color: #FFFFFF; font-size: 12px; font-weight: 600;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+    }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1.0) translate3d(0, 0, 0); }
+      100% { transform: scale(1.07) translate3d(-1%, -1%, 0); }
+    }
+    .hero-cinematic {
+      position: relative; overflow: hidden; min-height: 460px; display: flex; align-items: flex-end;
+      padding: 56px 20px 44px;
+    }
+    .hero-cinematic-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-cinematic-bg img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      animation: kenBurnsSlow 20s ease-in-out infinite alternate;
+    }
+    .hero-cinematic-bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,10,12,0.42) 0%, rgba(10,10,12,0.88) 78%, rgba(10,10,12,0.98) 100%);
+    }
+    .gallery-strip {
+      display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; padding: 6px 2px 14px; scrollbar-width: none;
+    }
+    .gallery-strip::-webkit-scrollbar { display: none; }
+    .gallery-slide {
+      flex: 0 0 275px; scroll-snap-align: start; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--line, rgba(0,0,0,0.1)); background: var(--surface, #fff);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    }
+    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
+    .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stat-row {
+      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font-size: 13px;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+    }
+    /* Single compact 48x48px bottom-right FAB + Slide-Up Concierge Drawer */
     .ask-bunny-fab {
-      position: fixed; right: 20px; bottom: 20px; z-index: 95;
-      display: inline-flex; align-items: center; gap: 9px; padding: 11px 17px; border-radius: 999px;
-      background: linear-gradient(135deg, #061326 0%, #0E294B 60%, #164E63 100%);
-      color: #E0F2FE; font-weight: 700; font-size: 12.5px; border: 1px solid rgba(56, 189, 248, 0.65);
-      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.35), 0 0 22px rgba(245, 158, 11, 0.22);
+      position: fixed; right: 16px; bottom: 16px; z-index: 95;
+      width: 48px; height: 48px; min-width: 48px; max-width: 48px; min-height: 48px; max-height: 48px;
+      padding: 0; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #0B162C 0%, #15325B 100%);
+      color: #F8FAFC; border: 1.5px solid rgba(56, 189, 248, 0.72);
+      box-shadow: 0 12px 28px rgba(2, 13, 35, 0.42), 0 0 16px rgba(56, 189, 248, 0.24);
       cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    body.has-sticky-bar .ask-bunny-fab { bottom: 74px; }
-    .ask-bunny-fab:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 18px 38px rgba(56, 189, 248, 0.45); }
-    .ask-bunny-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #38BDF8;
-      box-shadow: 0 0 10px #38BDF8; flex-shrink: 0;
-    }
+    body.has-sticky-bar .ask-bunny-fab { bottom: 72px; }
+    .ask-bunny-fab:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 16px 34px rgba(56, 189, 248, 0.42); }
     .ask-bunny-panel {
-      position: fixed; right: 20px; bottom: 76px; z-index: 108;
-      width: min(370px, calc(100vw - 24px));
+      position: fixed; right: 16px; bottom: 74px; z-index: 108;
+      width: min(370px, calc(100vw - 32px));
       background: linear-gradient(160deg, #081122 0%, #0E1B33 100%);
-      color: #F8FAFC; border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); display: none; flex-direction: column; overflow: hidden;
+      color: #F8FAFC; border: 1px solid rgba(56, 189, 248, 0.42); border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58); display: none; flex-direction: column; overflow: hidden;
+      transform: translateY(12px); transition: transform 0.22s ease;
     }
     body.has-sticky-bar .ask-bunny-panel { bottom: 130px; }
-    .ask-bunny-panel.open { display: flex; }
+    .ask-bunny-panel.open { display: flex; transform: translateY(0); }
     .ask-bunny-hdr {
-      padding: 13px 16px; background: rgba(15, 23, 42, 0.9);
+      padding: 13px 16px; background: rgba(15, 23, 42, 0.92);
       border-bottom: 1px solid rgba(56, 189, 248, 0.22);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .ask-bunny-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 11px; }
+    .ask-bunny-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
     .ask-bunny-reply {
       padding: 11px 13px; border-radius: 12px; background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.22); font-size: 12.5px; line-height: 1.55; color: #E2E8F0;
-      min-height: 68px;
+      min-height: 64px;
     }
     .ask-bunny-chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .ask-bunny-chip {
@@ -93,14 +213,17 @@
     .ask-bunny-chip:hover { background: rgba(56, 189, 248, 0.26); color: #ffffff; }
     .ask-bunny-cta {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 12.5px; text-decoration: none;
+      padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 12.5px; text-decoration: none;
       background: linear-gradient(135deg, #10B981, #059669); color: #FFFFFF;
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.36); border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32); border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .ask-bunny-cta.secondary {
+      background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); box-shadow: none;
     }
     .ask-bunny-cta:hover { filter: brightness(1.06); }
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.58); backdrop-filter: blur(6px);
-      display: none; justify-content: flex-end; z-index: 80;
+      display: none; justify-content: flex-end; z-index: 105;
     }
     .drawer-backdrop.open { display: flex; }
     .drawer-panel {
@@ -109,8 +232,9 @@
       box-shadow: -16px 0 42px rgba(0,0,0,0.28); overflow-y: auto;
     }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .reveal, .hero-anim { opacity: 1 !important; transform: none !important; transition: none !important; }
       .tilt-card { transform: none !important; }
+      .editorial-photo-frame img, .hero-cinematic-bg img { animation: none !important; }
     }
     .dpdp-consent {
       display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; padding: 10px 12px;
@@ -125,80 +249,83 @@
     .dpdp-err { display: none; color: #b91c1c; font-size: 12px; font-weight: 600; margin-top: 6px; }
     .dpdp-err.show { display: block; }
     .compliance-footer {
-      margin-top: 36px; padding: 26px 20px; border-top: 1px solid rgba(15, 23, 42, 0.14);
-      background: #111319; color: #e2e8f0; font-size: 12.5px; line-height: 1.6;
+      margin-top: 38px; padding: 20px 18px 26px; border-top: 1px solid var(--line, rgba(15, 23, 42, 0.12));
+      color: var(--muted, #64748b); font-size: 11.5px; line-height: 1.55;
     }
-    .compliance-footer .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
-    .demo-notice {
-      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);
-      margin-bottom: 12px;
+    .compliance-footer .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+    .footer-editorial-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .legal-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .footer-inline-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .legal-link-btn {
-      background: rgba(255,255,255,0.08); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+      background: transparent; color: inherit; border: none; padding: 0; font: inherit;
+      font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
     }
-    .legal-link-btn:hover { background: rgba(255,255,255,0.16); }
+    .legal-link-btn:hover { opacity: 0.78; }
     .legal-modal-bg {
       position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 18px;
     }
     .legal-modal-bg.open { display: flex; }
     .legal-modal {
-      width: min(640px, 100%); max-height: 82vh; overflow-y: auto; background: #ffffff; color: #111827;
+      width: min(620px, 100%); max-height: 82vh; overflow-y: auto; background: #ffffff; color: #111827;
       border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.42);
     }
     .cookie-banner {
-      position: fixed; left: 18px; bottom: 18px; z-index: 112; width: min(390px, calc(100vw - 260px));
-      background: rgba(15, 23, 42, 0.96); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 14px; padding: 12px 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.42);
-      font-size: 11.5px; line-height: 1.45; backdrop-filter: blur(12px);
+      margin: 14px 0 0;
+      background: rgba(15, 23, 42, 0.90); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 999px; padding: 7px 14px;
+      font-size: 11px; line-height: 1.3;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    body.has-sticky-bar .cookie-banner { bottom: 72px; }
     .cookie-banner.hidden { display: none; }
-    .cookie-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-    .cookie-btn { border: none; border-radius: 8px; padding: 6px 11px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .cookie-actions { display: inline-flex; gap: 6px; align-items: center; }
+    .cookie-btn { border: none; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .cookie-btn.accept { background: #10b981; color: #052e16; }
     .cookie-btn.essential { background: rgba(255,255,255,0.14); color: #f8fafc; }
     @media (max-width: 640px) {
-      .cookie-banner { left: 10px; right: 10px; bottom: 10px; width: auto; padding: 10px 12px; font-size: 11px; }
-      body.has-sticky-bar .cookie-banner { bottom: 68px; }
-      .ask-bunny-fab { right: 12px; bottom: 112px; padding: 9px 13px; font-size: 11.5px; }
-      body.has-sticky-bar .ask-bunny-fab { bottom: 168px; }
-      .wa-float { right: 12px; bottom: 158px; padding: 9px 13px; font-size: 11.5px; }
-      body.has-sticky-bar .wa-float { bottom: 214px; }
-      .ask-bunny-panel { right: 12px; bottom: 156px; width: calc(100vw - 24px); }
-      body.has-sticky-bar .ask-bunny-panel { bottom: 214px; }
+      .hero { padding: 22px 16px 30px; }
+      .hero .editorial-photo-frame { min-height: 170px !important; max-height: 195px; }
+      .cookie-banner { border-radius: 12px; padding: 8px 10px; width: 100%; justify-content: space-between; }
+      .ask-bunny-fab { right: 14px; bottom: 14px; }
+      body.has-sticky-bar .ask-bunny-fab { bottom: 70px; }
+      .ask-bunny-panel { right: 14px; left: 14px; width: auto; bottom: 72px; }
+      body.has-sticky-bar .ask-bunny-panel { bottom: 128px; }
       .sticky-bar { padding: 10px 12px; font-size: 12px; }
       .sticky-bar .btn { padding: 9px 12px; font-size: 12px; }
     }
 
+
+    .tier-bar { display: inline-flex; gap: 6px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; margin: 14px 0; }
+    .tier-btn { border: none; background: transparent; padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--text); cursor: pointer; font-family: inherit; }
+    .tier-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .ritual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; }
+    .ritual-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
+    .ritual-img { height: 150px; background: var(--fallback-grad); overflow: hidden; }
+    .ritual-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="agency-seal">Crafted exclusively for delixir · Botanical Atelier</span>
-          <h1>delixir</h1>
-          <p style="color:#E7D9CD;max-width:580px;line-height:1.6;">Curated bridal makeovers, keratin hair artistry &amp; zero-wait stylist booking in Patna. Direct WhatsApp slot confirmation. ★ 4.7 (1035+ Patron Reviews).</p>
-          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="btn" href="#book">Reserve Stylist Slot</a>
-            <a class="btn" style="background:rgba(255,255,255,0.12);" href="http://127.0.0.1:8787/demos/delixir-51/audit_card.html">View Free Audit</a>
-            <a class="btn" style="background:rgba(255,255,255,0.12);" href="https://www.google.com/maps/place/delixir/data=!4m7!3m6!1s0x39ed59dccffcb477:0x5a96446384c37d97!8m2!3d25.6246399!4d85.1099917!16s%2Fg%2F11nxv5hjxz!19sChIJd7T8z9xZ7TkRl33DhGNEllo?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTIwOS4wIJJjKgBIAVAD&amp;rclk=1" target="_blank">Google Maps</a>
-          </div>
-        </div>
-        <div>
-          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMjQwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNFMUUxNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFFMEUwQSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMjQwIiByeD0iMjAiIGZpbGw9InVybCgjc2IpIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iMTA4IiByPSI2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjU5RTBCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1vcGFjaXR5PSIwLjc1Ii8+PHBhdGggZD0iTTE5MiAxMjhjMTQtMzYgNDItMzYgNTYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkRFNjhBIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIyMjAiIGN5PSI4OCIgcj0iMTQiIGZpbGw9IiNGREU2OEEiIGZpbGwtb3BhY2l0eT0iMC44NSIvPjx0ZXh0IHg9IjIyMCIgeT0iMjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRkRFNjhBIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9IjcwMCI+QVRFTElFUiBCRUFVVFkgJmFtcDsgQlJJREFMIFNVSVRFPC90ZXh0Pjwvc3ZnPg==" alt="delixir Bridal and Spa Suite" style="width:100%;border-radius:18px;display:block;border:1px solid rgba(251,191,36,0.35);" />
-        </div>
+<body class="dark-theme">
+  
+  <header class="hero hero-cinematic">
+    <div class="hero-cinematic-bg hero-parallax">
+      <img src="https://images.pexels.com/photos/8867400/pexels-photo-8867400.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="delixir — Bridal &amp; Hair Artistry Atelier" onerror="this.style.display='none'" />
+    </div>
+    <div class="wrap" style="position:relative;z-index:2;width:100%;">
+      <div style="max-width:680px;">
+        <div class="hero-anim" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="agency-seal">Crafted exclusively for delixir</span><span class="agency-seal" style="opacity:0.88;">Parisian Obsidian & Champagne Gold</span></div>
+        <h1 class="hero-anim">delixir</h1>
+        <p class="hero-anim hero-sub">Curated bridal makeovers, keratin hair artistry &amp; zero-wait stylist booking in Patna. Direct WhatsApp slot confirmation.</p>
+        <div class="stat-row hero-anim"><span class="stat-pill"><span>&#9733; <span class="stat-count" data-target="4.7" data-decimals="1">4.7</span> (<span class="stat-count" data-target="1035" data-decimals="0">1035</span>+ Reviews)</span></span><span class="stat-pill">Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013</span><span class="stat-pill">079035 60556</span></div>
+        <div class="hero-anim" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-accent" href="#book">Reserve Stylist Slot</a><a class="btn btn-ghost" href="http://127.0.0.1:8787/demos/delixir-51/audit_card.html">View Free Audit</a><a class="btn btn-ghost" href="https://www.google.com/maps/place/delixir/data=!4m7!3m6!1s0x39ed59dccffcb477:0x5a96446384c37d97!8m2!3d25.6246399!4d85.1099917!16s%2Fg%2F11nxv5hjxz!19sChIJd7T8z9xZ7TkRl33DhGNEllo?authuser=0&amp;hl=en&amp;g_ep=EgoyMDI2MTIwOS4wIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener">Google Maps</a></div>
       </div>
+      
     </div>
   </header>
   <main class="wrap">
-    <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:14px;">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:30px;">Curated Rituals &amp; Bridal Packages</h2>
+    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">Lookbook &amp; Salon Atelier</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/8867400/pexels-photo-8867400.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Editorial Hair Studio" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Editorial Hair Studio</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Bespoke cuts, balayage &amp; finish</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7020309/pexels-photo-7020309.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Master Stylist Craft" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Master Stylist Craft</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Zero-wait chair reservation</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7755679/pexels-photo-7755679.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Botanical Hair Spa Lounge" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Botanical Hair Spa Lounge</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Scalp therapy &amp; keratin sheen</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7750137/pexels-photo-7750137.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Bridal &amp; Glow Sanctuary" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Bridal &amp; Glow Sanctuary</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Private bridal dressing suite</div></figcaption></figure></div></section>
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;">
+      <h2 style="font-size:clamp(1.6rem,3.6vw,2.15rem);">Curated Rituals &amp; Bridal Packages</h2>
       <div class="tier-bar" id="stylist-tiers">
         <button type="button" class="tier-btn active" onclick="setTier('senior', this)">Senior Stylist</button>
         <button type="button" class="tier-btn" onclick="setTier('director', this)">Bridal Director</button>
@@ -206,13 +333,13 @@
     </div>
     <div class="ritual-grid reveal" id="ritual-grid"></div>
 
-    <div class="card reveal tilt-card" id="book" style="margin-top:22px;">
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:10px;">Reserve Stylist &amp; Ritual Timing</h2>
+    <div class="card reveal tilt-card" id="book" style="margin-top:24px;">
+      <h2 style="font-size:26px;margin-bottom:12px;">Reserve Stylist &amp; Ritual Timing</h2>
       <div class="ritual-grid">
         <input id="cust-name" placeholder="Your Full Name" />
         <select id="svc-pick"><option>HD Bridal Makeup &amp; Draping</option><option>Keratin Glass-Hair Ritual</option><option>Botanical Aroma Spa &amp; Glow</option></select>
         <input id="apt-date" type="date" />
-        <button type="button" class="btn" onclick="bookApt()">Confirm Salon Booking</button>
+        <button type="button" class="btn btn-accent" onclick="bookApt()">Confirm Salon Booking</button>
       </div>
       <label class="dpdp-consent" for="dpdp-salon"><input type="checkbox" id="dpdp-salon" /><span>I consent to <strong>delixir</strong> processing my minimal inquiry details solely to respond to this request under the Digital Personal Data Protection (DPDP) Act, 2023 (<a href="javascript:void(0)" onclick="openLegalModal('privacy')" style="color:inherit;text-decoration:underline;">Privacy Policy</a>).</span></label><div id="dpdp-salon-err" class="dpdp-err">Please tick the DPDP Act consent checkbox before continuing.</div>
     </div>
@@ -220,35 +347,33 @@
   
   <footer class="compliance-footer">
     <div class="wrap">
-      <div class="demo-notice">Concept Preview Demo — Crafted exclusively for delixir. Details, pricing &amp; policies are subject to client approval before public launch.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
-        <div>
-          <strong style="color:#ffffff;font-size:14px;">delixir</strong>
-          <div style="margin-top:4px;color:#cbd5e1;">Physical Address: Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013, Patna</div>
-          <div style="color:#cbd5e1;">Contact Phone: 079035 60556</div>
+      <div class="footer-editorial-row">
+        <div class="footer-inline-links">
+          <span>Concept Preview Demo</span>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">Privacy</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">DPDP Compliance</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+          <span>&middot;</span>
+          <button type="button" class="legal-link-btn" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
         </div>
-        <div>
-          <strong style="color:#ffffff;">Grievance Officer &amp; DPDP Contact</strong>
-          <div style="margin-top:4px;color:#cbd5e1;">Grievance Officer (IT Rules / DPDP Act): Compliance Desk — delixir</div>
-          <div style="color:#94a3b8;">Email: grievance@client-domain.in · Response SLA: 48 hours · Prices shown exclude applicable GST unless stated.</div>
-        </div>
+        <div style="opacity:0.85;">Crafted exclusively for <strong>delixir</strong></div>
       </div>
-      <div class="legal-links">
-        <button type="button" class="legal-link-btn" onclick="openLegalModal('privacy')">Privacy Policy</button>
-        <button type="button" class="legal-link-btn" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
-        <button type="button" class="legal-link-btn" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
+      <div style="margin-top:6px;opacity:0.74;font-size:11px;">
+        Address: Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013, Patna &middot; Contact: 079035 60556 &middot; Grievance Officer: delixir Desk (079035 60556) &middot; Prices exclude applicable GST; subject to client approval before launch.
+      </div>
+      <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent">
+        <span>Essential storage only.</span>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-btn essential" onclick="setCookieConsent('essential')">Essential Only</button>
+          <button type="button" class="cookie-btn accept" onclick="setCookieConsent('accepted')">Accept Cookies</button>
+          <button type="button" class="cookie-btn essential" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        </div>
       </div>
     </div>
   </footer>
-
-  <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent">
-    <div><strong>Cookie Notice:</strong> delixir uses essential local storage only to remember your menu/booking preferences.</div>
-    <div class="cookie-actions">
-      <button type="button" class="cookie-btn essential" onclick="setCookieConsent('essential')">Essential Only</button>
-      <button type="button" class="cookie-btn accept" onclick="setCookieConsent('accepted')">Accept Cookies</button>
-      <button type="button" class="cookie-btn essential" onclick="openLegalModal('privacy')">Privacy Policy</button>
-    </div>
-  </div>
 
   <div id="legal-modal-bg" class="legal-modal-bg" onclick="if(event.target===this) closeLegalModal()">
     <div class="legal-modal" role="dialog" aria-modal="true" aria-label="Compliance Policies">
@@ -258,35 +383,36 @@
       </div>
       <div id="legal-privacy" class="legal-section">
         <h4 style="margin-bottom:8px;">Privacy Policy (DPDP Act, 2023)</h4>
-        <p style="font-size:13px;color:#374151;line-height:1.6;">delixir (Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013, Patna) collects only minimal booking/inquiry details voluntarily entered by you to coordinate your table, room, appointment, or consultation via direct WhatsApp/desk contact. Data is never sold to third parties. To withdraw consent or request erasure, contact the Grievance Officer at grievance@client-domain.in or 079035 60556.</p>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">delixir (Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013, Patna) collects only minimal booking or inquiry details voluntarily entered by you to coordinate your appointment, table, room, or consultation via direct WhatsApp or venue desk. Data is never sold to third parties. To withdraw consent or request erasure, contact the Grievance Officer at delixir Compliance Desk on 079035 60556 or visit Patliputra Kurji Rd, next to Café Coffee Day, New Patliputra Colony, Alpana market, Patna, Bihar 800013, Patna.</p>
       </div>
       <div id="legal-terms" class="legal-section" style="display:none;">
         <h4 style="margin-bottom:8px;">Terms &amp; Conditions</h4>
-        <p style="font-size:13px;color:#374151;line-height:1.6;">All displayed rates, timings, and menu/service items on this Concept Preview Demo for delixir are indicative and subject to confirmation by the venue prior to public launch. Applicable local taxes (GST) and service policies are communicated transparently before billing. Governed by applicable laws of India (Patna jurisdiction).</p>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">All displayed rates, timings, and menu or service items on this Concept Preview Demo for delixir are indicative and subject to client approval before public launch. Applicable local taxes (GST) and service policies are communicated transparently before billing. Governed by applicable laws of India (Patna jurisdiction).</p>
       </div>
       <div id="legal-refund" class="legal-section" style="display:none;">
         <h4 style="margin-bottom:8px;">Refund &amp; Cancellation Policy</h4>
-        <p style="font-size:13px;color:#374151;line-height:1.6;">Reservations or appointments confirmed directly with delixir may be rescheduled or cancelled free of charge with prior notice per the venue&apos;s standard booking window. Pre-paid deposits (if applicable) are refunded transparently within 5–7 business days to the original payment method without hidden deductions.</p>
+        <p style="font-size:13px;color:#374151;line-height:1.6;">Reservations or appointments confirmed directly with delixir (079035 60556) may be rescheduled or cancelled free of charge with prior notice per the venue&apos;s standard booking window. Pre-paid deposits (if applicable) are refunded transparently within 5–7 business days to the original payment method without hidden deductions.</p>
       </div>
     </div>
   </div>
   
-  <button type="button" id="ask-bunny-trigger" class="ask-bunny-fab" onclick="toggleBunnyWidget()" aria-label="Ask Bunny AI Price and Setup">
-    <span class="ask-bunny-dot" aria-hidden="true"></span>
-    <span>Ask Bunny AI &mdash; Price &amp; Setup</span>
+  <button type="button" id="ask-bunny-trigger" class="ask-bunny-fab" onclick="toggleBunnyWidget()" aria-label="Ask Bunny AI — Price &amp; Setup" title="Ask Bunny AI — Price &amp; Setup">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3l1.9 5.2L19 10l-5.1 1.8L12 17l-1.9-5.2L5 10l5.1-1.8z"/>
+    </svg>
   </button>
 
   <div id="ask-bunny-panel" class="ask-bunny-panel" role="dialog" aria-label="Ask Bunny AI Assistant">
     <div class="ask-bunny-hdr">
       <div>
-        <div style="font-size:13.5px;font-weight:700;color:#F8FAFC;">Ask Bunny AI &middot; Sales Concierge</div>
-        <div style="font-size:10.5px;color:#7DD3FC;">Appointment &amp; Slot Booking &middot; Client-Side (Zero Tracking)</div>
+        <div style="font-size:13.5px;font-weight:700;color:#F8FAFC;">Ask Bunny AI &mdash; Price &amp; Setup</div>
+        <div style="font-size:10.5px;color:#7DD3FC;">Appointment &amp; Slot Booking &middot; Zero-Tracking Concierge</div>
       </div>
-      <button type="button" onclick="toggleBunnyWidget(false)" style="border:none;background:rgba(255,255,255,0.12);color:#F8FAFC;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">&times;</button>
+      <button type="button" onclick="toggleBunnyWidget(false)" aria-label="Close Concierge" style="border:none;background:rgba(255,255,255,0.12);color:#F8FAFC;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">&times;</button>
     </div>
     <div class="ask-bunny-body">
       <div id="ask-bunny-reply" class="ask-bunny-reply" data-biz="delixir" data-offer="Appointment &amp; Slot Booking">
-        Namaste! <strong>delixir</strong> ke <strong>Appointment &amp; Slot Booking</strong> preview ke baare mein neeche tap karke instant Hinglish/English details jaanein:
+        Namaste! <strong>delixir</strong> ke <strong>Appointment &amp; Slot Booking</strong> preview ke baare mein tap karke instant Hinglish/English details jaanein ya seedhe WhatsApp par book karein:
       </div>
       <div class="ask-bunny-chips">
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('pricing')">Pricing</button>
@@ -294,7 +420,10 @@
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('updates')">Menu/Batch Updates</button>
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('support')">Monthly Support</button>
       </div>
-      <a class="ask-bunny-cta" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+delixir+%28Patna%29+se+hain.+Hume+%27Appointment+%26+Slot+Booking%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
+      <a class="ask-bunny-cta" href="https://wa.me/07903560556?text=Hi+delixir%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
+        Talk to Founder / WhatsApp Booking &rarr;
+      </a>
+      <a class="ask-bunny-cta secondary" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+delixir+%28Patna%29+se+hain.+Hume+%27Appointment+%26+Slot+Booking%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
         Haan, Banwana Hai &mdash; WhatsApp Boss
       </a>
       <div style="font-size:10px;color:#94A3B8;text-align:center;">
@@ -304,13 +433,12 @@
   </div>
 
 
-  <a class="wa-float" href="https://wa.me/07903560556?text=Hi%20delixir%2C%20I%20would%20like%20to%20book%20a%20stylist%20ritual." target="_blank">Stylist Concierge</a>
   <script>
     let currentTier = 'senior';
     const RITUALS = [
-      { badge: 'BRIDAL SUITE', title: 'HD Bridal Makeup &amp; Draping', desc: 'Long-wear skin-finish airbrush, hair artistry &amp; pre-bridal consultation.', senior: '₹12,500 · 3 hrs', director: '₹18,500 · 3.5 hrs' },
-      { badge: 'HAIR ATELIER', title: 'Keratin Glass-Hair Ritual', desc: 'Formaldehyde-free smoothing bond repair with Moroccan oil finish.', senior: '₹3,999 · 2 hrs', director: '₹5,499 · 2 hrs' },
-      { badge: 'SKIN SANCTUARY', title: 'Botanical Aroma Spa &amp; Glow', desc: 'Deep lymphatic facial sculpting paired with warm stone relaxation.', senior: '₹2,499 · 75 min', director: '₹3,499 · 90 min' }
+      { badge: 'BRIDAL SUITE', title: 'HD Bridal Makeup &amp; Draping', desc: 'Long-wear skin-finish airbrush, hair artistry &amp; pre-bridal consultation.', senior: '₹12,500 · 3 hrs', director: '₹18,500 · 3.5 hrs', img: 'https://images.pexels.com/photos/7020309/pexels-photo-7020309.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { badge: 'HAIR ATELIER', title: 'Keratin Glass-Hair Ritual', desc: 'Formaldehyde-free smoothing bond repair with Moroccan oil finish.', senior: '₹3,999 · 2 hrs', director: '₹5,499 · 2 hrs', img: 'https://images.pexels.com/photos/7755679/pexels-photo-7755679.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { badge: 'SKIN SANCTUARY', title: 'Botanical Aroma Spa &amp; Glow', desc: 'Deep lymphatic facial sculpting paired with warm stone relaxation.', senior: '₹2,499 · 75 min', director: '₹3,499 · 90 min', img: 'https://images.pexels.com/photos/7750137/pexels-photo-7750137.jpeg?auto=compress&cs=tinysrgb&w=1200' }
     ];
     function setTier(tier, btn) {
       currentTier = tier;
@@ -325,13 +453,18 @@
     }
     function renderRituals() {
       document.getElementById('ritual-grid').innerHTML = RITUALS.map(r => `
-        <article class="card tilt-card">
-          <span style="font-size:11px;font-weight:700;color:var(--terra);letter-spacing:0.6px;">${r.badge}</span>
-          <h3 style="margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:23px;">${r.title}</h3>
-          <p style="font-size:13px;color:#57534E;margin:8px 0 12px;line-height:1.5;">${r.desc}</p>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <strong style="color:var(--espresso);font-size:13.5px;">${r[currentTier]}</strong>
-            <button type="button" class="btn" style="padding:7px 12px;font-size:12px;" onclick="pickRitual('${r.title}')">Select Ritual</button>
+        <article class="ritual-card tilt-card">
+          <div class="ritual-img"><img src="${r.img}" alt="${r.title}" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:10px;">
+            <div>
+              <span style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.6px;">${r.badge}</span>
+              <h3 style="margin-top:6px;font-size:21px;">${r.title}</h3>
+              <p style="font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5;">${r.desc}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+              <strong style="font-size:13.5px;">${r[currentTier]}</strong>
+              <button type="button" class="btn btn-accent" style="padding:7px 12px;font-size:12px;" onclick="pickRitual('${r.title}')">Select Ritual</button>
+            </div>
           </div>
         </article>
       `).join('');
@@ -348,34 +481,106 @@
     
   (function(){
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroEls = document.querySelectorAll('.hero-anim');
     const els = document.querySelectorAll('.reveal');
+    const forceVisible = () => {
+      heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
+      els.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
+    };
+
+    function animateCounters() {
+      if (reduced) return;
+      document.querySelectorAll('.stat-count').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target') || '0');
+        const dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        if (!target || isNaN(target)) return;
+        const start = performance.now();
+        const dur = 850;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * eased).toFixed(dec);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toFixed(dec);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function initGsapMotion() {
+      if (reduced || typeof window.gsap === 'undefined') return false;
+      try {
+        const gsap = window.gsap;
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(window.ScrollTrigger);
+        }
+        if (heroEls.length) {
+          gsap.fromTo(heroEls, { y: 20, opacity: 0 }, {
+            y: 0, opacity: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            onComplete: () => heroEls.forEach(el => el.classList.add('in'))
+          });
+        }
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          document.querySelectorAll('.hero-parallax img').forEach(img => {
+            gsap.to(img, {
+              yPercent: 7, ease: 'none',
+              scrollTrigger: { trigger: img.closest('header') || img, start: 'top top', end: 'bottom top', scrub: true }
+            });
+          });
+          els.forEach((el, idx) => {
+            gsap.fromTo(el, { y: 22, opacity: 0 }, {
+              y: 0, opacity: 1, duration: 0.62, delay: Math.min((idx % 3) * 0.06, 0.18), ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+              onComplete: () => el.classList.add('in')
+            });
+          });
+        } else {
+          forceVisible();
+        }
+        animateCounters();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
     if (reduced || !('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('in'));
+      forceVisible();
     } else {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e, idx) => {
           if (e.isIntersecting) {
-            e.target.style.transitionDelay = `${Math.min(idx * 55, 240)}ms`;
+            e.target.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
             e.target.classList.add('in');
             io.unobserve(e.target);
           }
         });
       }, { threshold: 0.05 });
       els.forEach(el => io.observe(el));
-      setTimeout(() => els.forEach(el => el.classList.add('in')), 350);
-    }
-    if (!reduced) {
-      document.querySelectorAll('.tilt-card').forEach(card => {
-        card.addEventListener('mousemove', (ev) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
-          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
-          const dx = ((ev.clientX - r.left) / r.width - 0.5) * 7;
-          const dy = ((ev.clientY - r.top) / r.height - 0.5) * -7;
-          card.style.transform = `perspective(900px) rotateX(${dy.toFixed(2)}deg) rotateY(${dx.toFixed(2)}deg) translateY(-3px)`;
+      heroEls.forEach(el => io.observe(el));
+      const runMotion = () => {
+        if (!initGsapMotion()) {
+          heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; });
+          animateCounters();
+        }
+      };
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', runMotion);
+      } else {
+        runMotion();
+      }
+      setTimeout(() => {
+        heroEls.forEach(el => {
+          if (parseFloat(getComputedStyle(el).opacity || '1') < 0.2) {
+            el.classList.add('in');
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+          }
         });
-        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-      });
+      }, 350);
+      setTimeout(forceVisible, 650);
     }
   })();
 
