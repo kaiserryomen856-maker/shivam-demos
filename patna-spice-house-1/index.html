@@ -272,20 +272,21 @@
       border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.42);
     }
     .cookie-banner {
-      position: fixed; left: 16px; bottom: 16px; z-index: 90; max-width: calc(100vw - 90px);
-      background: rgba(15, 23, 42, 0.92); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 999px; padding: 7px 12px; box-shadow: 0 10px 26px rgba(0,0,0,0.28);
-      font-size: 11px; line-height: 1.3; backdrop-filter: blur(12px);
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin: 14px 0 0;
+      background: rgba(15, 23, 42, 0.90); color: #f8fafc; border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 999px; padding: 7px 14px;
+      font-size: 11px; line-height: 1.3;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    body.has-sticky-bar .cookie-banner { bottom: 72px; }
     .cookie-banner.hidden { display: none; }
     .cookie-actions { display: inline-flex; gap: 6px; align-items: center; }
     .cookie-btn { border: none; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
     .cookie-btn.accept { background: #10b981; color: #052e16; }
     .cookie-btn.essential { background: rgba(255,255,255,0.14); color: #f8fafc; }
     @media (max-width: 640px) {
-      .cookie-banner { left: 12px; right: 74px; max-width: none; border-radius: 12px; padding: 8px 10px; }
+      .hero { padding: 22px 16px 30px; }
+      .hero .editorial-photo-frame { min-height: 170px !important; max-height: 195px; }
+      .cookie-banner { border-radius: 12px; padding: 8px 10px; width: 100%; justify-content: space-between; }
       .ask-bunny-fab { right: 14px; bottom: 14px; }
       body.has-sticky-bar .ask-bunny-fab { bottom: 70px; }
       .ask-bunny-panel { right: 14px; left: 14px; width: auto; bottom: 72px; }
@@ -322,7 +323,7 @@
           <div class="hero-anim" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="agency-seal">Crafted exclusively for Patna Spice House</span><span class="agency-seal" style="opacity:0.88;">Zero-Commission QR Menu</span></div>
           <h1 class="hero-anim">Patna Spice House</h1>
           <p class="hero-anim hero-sub">Elevated dining &amp; chef hospitality in Patna. Guests scan your table QR, filter Veg or signature picks, reserve tables, or send direct WhatsApp orders cleanly.</p>
-          <div class="stat-row hero-anim"><span class="stat-pill">&#9733; <span class="stat-count" data-target="4.6" data-decimals="1">4.6</span> (<span class="stat-count" data-target="150" data-decimals="0">150</span>+ Reviews)</span><span class="stat-pill">Central Avenue, Patna</span><span class="stat-pill">9431088899</span></div>
+          <div class="stat-row hero-anim"><span class="stat-pill"><span>&#9733; <span class="stat-count" data-target="4.6" data-decimals="1">4.6</span> (<span class="stat-count" data-target="150" data-decimals="0">150</span>+ Reviews)</span></span><span class="stat-pill">Central Avenue, Patna</span><span class="stat-pill">9431088899</span></div>
           <div class="hero-anim" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-accent" href="#menu">Explore QR Menu</a><a class="btn btn-ghost" href="http://127.0.0.1:8787/demos/patna-spice-house-1/audit_card.html">View Free Audit</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/Patna+Spice+House+Patna" target="_blank" rel="noopener">Google Maps</a></div>
         </div>
         <div>
@@ -340,7 +341,7 @@
     </div>
   </header>
   <main class="wrap">
-    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">From Our Kitchen &amp;amp; Roastery</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Artisan Espresso &amp;amp; Roasts" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Artisan Espresso &amp;amp; Roasts</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Single-origin craft &amp;amp; cold brews</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Chef Brunch &amp;amp; Lounge" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Chef Brunch &amp;amp; Lounge</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Freshly plated starters &amp;amp; sourdough</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Zafrani Dum Biryani" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Zafrani Dum Biryani</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Aged basmati saffron aroma</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heritage Clay-Pot Feast" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Heritage Clay-Pot Feast</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Slow-simmered royal classics</div></figcaption></figure></div></section>
+    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">From Our Kitchen &amp; Roastery</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Artisan Espresso &amp; Roasts" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Artisan Espresso &amp; Roasts</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Single-origin craft &amp; cold brews</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Chef Brunch &amp; Lounge" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Chef Brunch &amp; Lounge</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Freshly plated starters &amp; sourdough</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Zafrani Dum Biryani" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Zafrani Dum Biryani</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Aged basmati saffron aroma</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heritage Clay-Pot Feast" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Heritage Clay-Pot Feast</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Slow-simmered royal classics</div></figcaption></figure></div></section>
     <section id="menu" class="section reveal">
       <div class="section-head">
         <div>
@@ -394,17 +395,16 @@
       <div style="margin-top:6px;opacity:0.74;font-size:11px;">
         Address: Central Avenue, Patna, Patna &middot; Contact: 9431088899 &middot; Grievance Officer: Patna Spice House Desk (9431088899) &middot; Prices exclude applicable GST; subject to client approval before launch.
       </div>
+      <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent">
+        <span>Essential storage only.</span>
+        <div class="cookie-actions">
+          <button type="button" class="cookie-btn essential" onclick="setCookieConsent('essential')">Essential Only</button>
+          <button type="button" class="cookie-btn accept" onclick="setCookieConsent('accepted')">Accept Cookies</button>
+          <button type="button" class="cookie-btn essential" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        </div>
+      </div>
     </div>
   </footer>
-
-  <div id="cookie-consent-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent">
-    <span>Essential storage only.</span>
-    <div class="cookie-actions">
-      <button type="button" class="cookie-btn essential" onclick="setCookieConsent('essential')">Essential Only</button>
-      <button type="button" class="cookie-btn accept" onclick="setCookieConsent('accepted')">Accept Cookies</button>
-      <button type="button" class="cookie-btn essential" onclick="openLegalModal('privacy')">Privacy Policy</button>
-    </div>
-  </div>
 
   <div id="legal-modal-bg" class="legal-modal-bg" onclick="if(event.target===this) closeLegalModal()">
     <div class="legal-modal" role="dialog" aria-modal="true" aria-label="Compliance Policies">
