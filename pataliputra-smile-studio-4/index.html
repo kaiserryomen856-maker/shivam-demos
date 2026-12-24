@@ -173,6 +173,10 @@
       background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 62%);
       z-index: 3;
     }
+    @media (hover: none), (pointer: coarse) {
+      .tilt-card::after { display: none !important; }
+      .tilt-card { transform: none !important; }
+    }
     .tilt-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
     .agency-seal {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
@@ -223,11 +227,10 @@
     }
     .gallery-strip::-webkit-scrollbar { display: none; }
     .gallery-slide {
-      flex: 0 0 275px; scroll-snap-align: start; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--line, rgba(0,0,0,0.1)); background: var(--surface, #fff);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      flex: 0 0 265px; scroll-snap-align: start; border-radius: 12px; overflow: hidden;
+      background: transparent;
     }
-    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
+    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; border-radius: 12px; background: var(--fallback-grad, #1f2937); }
     .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stat-row {
       display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 12.5px;
@@ -418,7 +421,7 @@
         <h2 style="font-size:24px;">Specialized Clinical Procedures</h2>
         <div class="card tilt-card clinic-tr-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.5px;">SPECIALIST CONSULT</span><span style="font-size:12px;font-weight:700;color:var(--badge-text);background:var(--badge-bg);padding:3px 9px;border-radius:999px;">₹499 Consult</span></div><h3 style="margin-top:8px;font-size:19px;">Comprehensive Checkup &amp; Diagnosis</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5;">Thorough digital evaluation &amp; clear treatment walkthrough.</p></div><div class="card tilt-card clinic-tr-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.5px;">ADVANCED CARE</span><span style="font-size:12px;font-weight:700;color:var(--badge-text);background:var(--badge-bg);padding:3px 9px;border-radius:999px;">Same-Day Slot</span></div><h3 style="margin-top:8px;font-size:19px;">Painless Root Canal &amp; Restorative</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5;">Strict sterilization protocol &amp; modern precision rotary care.</p></div><div class="card tilt-card clinic-tr-row"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><span style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.5px;">PREVENTIVE HYGIENE</span><span style="font-size:12px;font-weight:700;color:var(--badge-text);background:var(--badge-bg);padding:3px 9px;border-radius:999px;">Verified Care</span></div><h3 style="margin-top:8px;font-size:19px;">Smile Scaling, Polishing &amp; Alignment</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.5;">Gentle family care with transparent fee breakdown.</p></div>
       </div>
-      <div class="card reveal tilt-card" id="book">
+      <div class="card reveal" id="book">
         <span style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.6px;text-transform:uppercase;">Zero-Wait Queue Token</span>
         <h2 style="font-size:24px;margin:4px 0 8px;">Reserve OPD Consultation Slot</h2>
         <div class="slot-grid">
@@ -607,9 +610,11 @@
       }
     }
 
-    // 3D Perspective Card Tilt + Specular Sheen (delegated for static + dynamic cards)
+    // 3D Perspective Card Tilt + Specular Sheen (fine-pointer desktop only; never overlaps mobile touch inputs)
     (function initCardTilt3D() {
       if (reduced) return;
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover) return;
       let activeCard = null;
       function resetCard(card) {
         if (!card) return;
@@ -627,6 +632,7 @@
         card.style.setProperty('--sheen-op', '1');
       }
       document.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const card = e.target && e.target.closest ? e.target.closest('.tilt-card') : null;
         if (activeCard && activeCard !== card) resetCard(activeCard);
         activeCard = card;
@@ -635,7 +641,7 @@
       document.addEventListener('pointerleave', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
-      document.addEventListener('touchend', () => {
+      document.addEventListener('pointercancel', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
     })();
