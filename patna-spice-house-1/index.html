@@ -108,8 +108,62 @@
     .reveal.in { opacity: 1; transform: translateY(0); }
     .hero-anim { opacity: 0; transform: translateY(16px); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.55s cubic-bezier(0.22,1,0.36,1); }
     .hero-anim.in { opacity: 1; transform: translateY(0); }
-    .tilt-card { position: relative; transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease; will-change: transform; }
-    .tilt-card:hover { transform: translateY(-2px); }
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+    body.dark-theme .liquid-glass {
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .liquid-glass-header {
+      position: sticky; top: 10px; z-index: 45;
+      max-width: 1060px; margin: 10px auto 0; padding: 0 18px;
+    }
+    .liquid-glass-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 14px; border-radius: 16px;
+    }
+    .lg-brand {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      font-weight: 700; font-size: 13px; color: var(--text);
+    }
+    .lg-brand-name {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 48vw;
+    }
+    .lg-dot {
+      width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
+    }
+    .lg-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lg-pill-link {
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      padding: 6px 12px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink);
+      white-space: nowrap; transition: filter 0.18s ease, transform 0.18s ease;
+    }
+    .lg-pill-link:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .niche-3d-stage {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 1; pointer-events: none; display: block;
+    }
+    .tilt-card {
+      position: relative; transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s ease;
+      will-change: transform;
+    }
+    .tilt-card::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      pointer-events: none; opacity: var(--sheen-op, 0);
+      transition: opacity 0.25s ease;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 62%);
+      z-index: 3;
+    }
+    .tilt-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
     .agency-seal {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.75px; text-transform: uppercase;
@@ -166,10 +220,22 @@
     .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
     .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stat-row {
-      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; font-size: 13px;
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 12.5px;
     }
     .stat-pill {
       display: inline-flex; align-items: center; gap: 6px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.54);
+      backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    body.dark-theme .stat-pill,
+    .hero-cinematic .stat-pill {
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #F8FAFC;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
     /* Single compact 48x48px bottom-right FAB + Slide-Up Concierge Drawer */
     .ask-bunny-fab {
@@ -234,6 +300,7 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal, .hero-anim { opacity: 1 !important; transform: none !important; transition: none !important; }
       .tilt-card { transform: none !important; }
+      .tilt-card::after { display: none !important; }
       .editorial-photo-frame img, .hero-cinematic-bg img { animation: none !important; }
     }
     .dpdp-consent {
@@ -316,14 +383,26 @@
 </head>
 <body class="has-sticky-bar">
   
+  <div class="liquid-glass-header">
+    <div class="liquid-glass-bar liquid-glass">
+      <div class="lg-brand">
+        <span class="lg-dot" aria-hidden="true"></span>
+        <span class="lg-brand-name">Patna Spice House</span>
+      </div>
+      <div class="lg-actions">
+        <a class="lg-pill-link" href="#menu">Explore QR Menu</a>
+      </div>
+    </div>
+  </div>
   <header class="hero">
+    <canvas id="niche-3d-stage" class="niche-3d-stage" data-niche="cafes" data-accent="#B8401E" data-polarity="light" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-grid">
         <div>
           <div class="hero-anim" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="agency-seal">Crafted exclusively for Patna Spice House</span><span class="agency-seal" style="opacity:0.88;">Zero-Commission QR Menu</span></div>
           <h1 class="hero-anim">Patna Spice House</h1>
           <p class="hero-anim hero-sub">Elevated dining &amp; chef hospitality in Patna. Guests scan your table QR, filter Veg or signature picks, reserve tables, or send direct WhatsApp orders cleanly.</p>
-          <div class="stat-row hero-anim"><span class="stat-pill"><span>&#9733; <span class="stat-count" data-target="4.6" data-decimals="1">4.6</span> (<span class="stat-count" data-target="150" data-decimals="0">150</span>+ Reviews)</span></span><span class="stat-pill">Central Avenue, Patna</span><span class="stat-pill">9431088899</span></div>
+          <div class="stat-row hero-anim"><span class="stat-pill liquid-glass"><span>&#9733; <span class="stat-count" data-target="4.6" data-decimals="1">4.6</span> (<span class="stat-count" data-target="150" data-decimals="0">150</span>+ Reviews)</span></span><span class="stat-pill liquid-glass">Central Avenue, Patna</span><span class="stat-pill liquid-glass">9431088899</span></div>
           <div class="hero-anim" style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;"><a class="btn btn-accent" href="#menu">Explore QR Menu</a><a class="btn btn-ghost" href="http://127.0.0.1:8787/demos/patna-spice-house-1/audit_card.html">View Free Audit</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/Patna+Spice+House+Patna" target="_blank" rel="noopener">Google Maps</a></div>
         </div>
         <div>
@@ -611,6 +690,436 @@
         return false;
       }
     }
+
+    // 3D Perspective Card Tilt + Specular Sheen (delegated for static + dynamic cards)
+    (function initCardTilt3D() {
+      if (reduced) return;
+      let activeCard = null;
+      function resetCard(card) {
+        if (!card) return;
+        card.style.transform = '';
+        card.style.setProperty('--sheen-op', '0');
+      }
+      function applyTilt(card, clientX, clientY) {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const rx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+        const ry = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+        card.style.transform = `perspective(900px) rotateX(${(-ry * 7).toFixed(2)}deg) rotateY(${(rx * 7).toFixed(2)}deg) translateY(-2px)`;
+        card.style.setProperty('--mx', `${((rx + 0.5) * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${((ry + 0.5) * 100).toFixed(1)}%`);
+        card.style.setProperty('--sheen-op', '1');
+      }
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target && e.target.closest ? e.target.closest('.tilt-card') : null;
+        if (activeCard && activeCard !== card) resetCard(activeCard);
+        activeCard = card;
+        if (card) applyTilt(card, e.clientX, e.clientY);
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => {
+        if (activeCard) { resetCard(activeCard); activeCard = null; }
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (activeCard) { resetCard(activeCard); activeCard = null; }
+      }, { passive: true });
+    })();
+
+    // Deferred Per-Niche Spatial 3D WebGL2 Hero Stage
+    (function scheduleSpatialStage3D() {
+      const canvas = document.getElementById('niche-3d-stage');
+      if (!canvas) return;
+      const niche = (canvas.getAttribute('data-niche') || 'retail').toLowerCase();
+      const accentStr = canvas.getAttribute('data-accent') || '#38BDF8';
+      const isDark = canvas.getAttribute('data-polarity') === 'dark';
+
+      function start2DFallback() {
+        try {
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          let t = 0;
+          function drawFrame() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            const w = canvas.clientWidth || 390;
+            const h = canvas.clientHeight || 320;
+            if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+              canvas.width = Math.round(w * dpr);
+              canvas.height = Math.round(h * dpr);
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            const cx = w > 760 ? w * 0.78 : w * 0.5;
+            const cy = h * 0.5;
+            const rad = Math.min(w, h) * 0.28;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(t * 0.35);
+            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.20)' : 'rgba(15,23,42,0.12)';
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 3; i++) {
+              ctx.beginPath();
+              ctx.ellipse(0, 0, rad * (0.72 + i * 0.22), rad * (0.36 + i * 0.14), i * 0.65, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+            t += 0.015;
+            if (!reduced) requestAnimationFrame(drawFrame);
+          }
+          drawFrame();
+        } catch (_) {}
+      }
+
+      function hasWebGL() {
+        try {
+          const probe = document.createElement('canvas');
+          const gl = probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl');
+          if (!gl) return false;
+          const lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function buildNicheScene(THREE) {
+        try {
+          const w = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 390) || 390;
+          const h = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 320) || 320;
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          renderer.setSize(w, h, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 100);
+          camera.position.set(0, 0, 6.4);
+
+          const accentColor = new THREE.Color(accentStr);
+          const rig = new THREE.Group();
+          scene.add(rig);
+
+          const updateRigLayout = () => {
+            const cw = canvas.clientWidth || window.innerWidth;
+            const ch = canvas.clientHeight || 360;
+            camera.aspect = cw / Math.max(1, ch);
+            camera.updateProjectionMatrix();
+            renderer.setSize(cw, ch, false);
+            if (cw >= 820) {
+              rig.position.set(1.85, 0.0, 0);
+              rig.scale.setScalar(1.0);
+            } else {
+              rig.position.set(0.55, 0.22, -0.4);
+              rig.scale.setScalar(0.74);
+            }
+          };
+          updateRigLayout();
+
+          scene.add(new THREE.AmbientLight(0xffffff, isDark ? 0.85 : 1.05));
+          const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+          keyLight.position.set(4, 5, 6);
+          scene.add(keyLight);
+          const rimLight = new THREE.PointLight(accentColor, 1.6, 16);
+          rimLight.position.set(-3, -2, 4);
+          scene.add(rimLight);
+
+          let animHook = null;
+
+          switch (niche) {
+            case 'jewellers': {
+              // Faceted octahedral diamond + glowing 22K gold torus ring
+              const diamondGeo = new THREE.OctahedronGeometry(1.12, 0);
+              const diamondMat = new THREE.MeshStandardMaterial({
+                color: 0xf8fafc, emissive: 0xbae6fd, emissiveIntensity: 0.16,
+                metalness: 0.35, roughness: 0.08, flatShading: true, transparent: true, opacity: 0.86
+              });
+              const diamond = new THREE.Mesh(diamondGeo, diamondMat);
+              const facetWire = new THREE.Mesh(
+                new THREE.OctahedronGeometry(1.16, 0),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.42 })
+              );
+              const goldRing = new THREE.Mesh(
+                new THREE.TorusGeometry(1.68, 0.068, 18, 72),
+                new THREE.MeshStandardMaterial({ color: 0xeab308, emissive: 0xb45309, emissiveIntensity: 0.38, metalness: 0.92, roughness: 0.16 })
+              );
+              goldRing.rotation.x = 1.08;
+              const haloRing = new THREE.Mesh(
+                new THREE.TorusGeometry(2.04, 0.028, 12, 64),
+                new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.9, roughness: 0.2 })
+              );
+              haloRing.rotation.y = 0.72;
+              rig.add(diamond, facetWire, goldRing, haloRing);
+              animHook = (t) => {
+                diamond.rotation.y = t * 0.48;
+                facetWire.rotation.y = t * 0.48;
+                goldRing.rotation.z = t * 0.35;
+                haloRing.rotation.x = Math.sin(t * 0.6) * 0.35 + 0.5;
+              };
+              break;
+            }
+            case 'salons': {
+              // Iridescent silk-wave pearl sphere & orbital champagne rings
+              const pearlGeo = new THREE.SphereGeometry(1.04, 32, 32);
+              const basePos = pearlGeo.attributes.position.array.slice();
+              const pearlMat = new THREE.MeshStandardMaterial({
+                color: 0xfdf2f8, emissive: accentColor, emissiveIntensity: 0.18,
+                metalness: 0.52, roughness: 0.16, transparent: true, opacity: 0.9
+              });
+              const pearl = new THREE.Mesh(pearlGeo, pearlMat);
+              const ringA = new THREE.Mesh(
+                new THREE.TorusGeometry(1.62, 0.042, 16, 72),
+                new THREE.MeshStandardMaterial({ color: 0xfde68a, emissive: 0xd97706, emissiveIntensity: 0.25, metalness: 0.88, roughness: 0.18 })
+              );
+              ringA.rotation.set(1.15, 0.3, 0);
+              const ringB = new THREE.Mesh(
+                new THREE.TorusGeometry(1.94, 0.026, 12, 64),
+                new THREE.MeshStandardMaterial({ color: 0xf9a8d4, metalness: 0.7, roughness: 0.25, transparent: true, opacity: 0.75 })
+              );
+              ringB.rotation.set(-0.85, 0.65, 0);
+              rig.add(pearl, ringA, ringB);
+              animHook = (t) => {
+                const pos = pearlGeo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                  const ox = basePos[i * 3], oy = basePos[i * 3 + 1], oz = basePos[i * 3 + 2];
+                  const wave = 1 + 0.045 * Math.sin(oy * 4.2 + t * 2.1) * Math.cos(ox * 3.6 - t * 1.4);
+                  pos.setXYZ(i, ox * wave, oy * wave, oz * wave);
+                }
+                pos.needsUpdate = true;
+                pearl.rotation.y = t * 0.28;
+                ringA.rotation.z = t * 0.38;
+                ringB.rotation.z = -t * 0.26;
+              };
+              break;
+            }
+            case 'cafes':
+            case 'restaurants': {
+              // Warm undulating saffron-and-espresso ribbon mesh + floating warm bokeh light orbs
+              const ribGeo = new THREE.PlaneGeometry(4.2, 2.0, 26, 12);
+              const ribBase = ribGeo.attributes.position.array.slice();
+              const ribMat = new THREE.MeshStandardMaterial({
+                color: 0xd97706, emissive: 0x7c2d12, emissiveIntensity: 0.32,
+                side: THREE.DoubleSide, metalness: 0.32, roughness: 0.38, transparent: true, opacity: 0.66
+              });
+              const ribbon = new THREE.Mesh(ribGeo, ribMat);
+              ribbon.rotation.set(-0.62, 0.22, -0.2);
+              const espressoWire = new THREE.Mesh(
+                ribGeo,
+                new THREE.MeshBasicMaterial({ color: 0x451a03, wireframe: true, transparent: true, opacity: 0.28 })
+              );
+              espressoWire.rotation.copy(ribbon.rotation);
+              espressoWire.position.y = 0.08;
+              rig.add(ribbon, espressoWire);
+
+              const orbs = [];
+              const orbGeo = new THREE.SphereGeometry(0.11, 14, 14);
+              const orbPalette = [0xfbbf24, 0xfb923c, 0xfef3c7, 0xd97706];
+              for (let i = 0; i < 12; i++) {
+                const orb = new THREE.Mesh(
+                  orbGeo,
+                  new THREE.MeshBasicMaterial({ color: orbPalette[i % orbPalette.length], transparent: true, opacity: 0.72 })
+                );
+                const ox = (Math.sin(i * 2.1) * 1.85);
+                const oy = (Math.cos(i * 1.7) * 1.15);
+                const oz = (Math.sin(i * 3.3) * 0.85);
+                orb.position.set(ox, oy, oz);
+                orb.userData = { ox: ox, oy: oy, oz: oz, phase: i * 0.8 };
+                orb.scale.setScalar(0.55 + (i % 4) * 0.22);
+                rig.add(orb);
+                orbs.push(orb);
+              }
+              animHook = (t) => {
+                const pos = ribGeo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                  const x = ribBase[i * 3], y = ribBase[i * 3 + 1];
+                  const z = 0.34 * Math.sin(x * 1.35 + t * 1.6) + 0.18 * Math.cos(y * 2.1 - t * 1.2);
+                  pos.setZ(i, z);
+                }
+                pos.needsUpdate = true;
+                orbs.forEach(o => {
+                  o.position.y = o.userData.oy + Math.sin(t * 1.1 + o.userData.phase) * 0.24;
+                  o.position.x = o.userData.ox + Math.cos(t * 0.7 + o.userData.phase) * 0.14;
+                });
+              };
+              break;
+            }
+            case 'clinics': {
+              // Crisp Swiss clinical glass double-helix + precision wireframe sphere
+              const helixGroup = new THREE.Group();
+              const nodeGeo = new THREE.SphereGeometry(0.10, 14, 14);
+              const rungGeo = new THREE.CylinderGeometry(0.018, 0.018, 1.18, 8);
+              const matA = new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.18 });
+              const matB = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.35, metalness: 0.4, roughness: 0.18 });
+              const rungMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.72, metalness: 0.5, roughness: 0.2 });
+              for (let i = 0; i < 14; i++) {
+                const y = -1.45 + i * 0.22;
+                const ang = i * 0.55;
+                const r = 0.62;
+                const n1 = new THREE.Mesh(nodeGeo, matA);
+                n1.position.set(Math.cos(ang) * r, y, Math.sin(ang) * r);
+                const n2 = new THREE.Mesh(nodeGeo, matB);
+                n2.position.set(Math.cos(ang + Math.PI) * r, y, Math.sin(ang + Math.PI) * r);
+                const rung = new THREE.Mesh(rungGeo, rungMat);
+                rung.position.set(0, y, 0);
+                rung.rotation.z = Math.PI / 2;
+                rung.rotation.y = -ang;
+                helixGroup.add(n1, n2, rung);
+              }
+              helixGroup.rotation.z = 0.28;
+              const wireSphere = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(1.78, 1),
+                new THREE.MeshBasicMaterial({ color: 0x0284c7, wireframe: true, transparent: true, opacity: 0.24 })
+              );
+              rig.add(helixGroup, wireSphere);
+              animHook = (t) => {
+                helixGroup.rotation.y = t * 0.55;
+                wireSphere.rotation.y = -t * 0.18;
+                wireSphere.rotation.x = t * 0.12;
+              };
+              break;
+            }
+            case 'saas': {
+              // Interactive rotating glowing spatial wireframe globe + orbiting data nodes
+              const globe = new THREE.Mesh(
+                new THREE.IcosahedronGeometry(1.34, 2),
+                new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, wireframe: true, transparent: true, opacity: 0.72 })
+              );
+              const core = new THREE.Mesh(
+                new THREE.SphereGeometry(0.86, 24, 24),
+                new THREE.MeshStandardMaterial({ color: accentColor, emissive: accentColor, emissiveIntensity: 0.22, metalness: 0.6, roughness: 0.2, transparent: true, opacity: 0.28 })
+              );
+              const orbitRing = new THREE.Mesh(
+                new THREE.TorusGeometry(1.82, 0.02, 10, 72),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 })
+              );
+              orbitRing.rotation.set(1.1, 0.35, 0);
+              const dataNodes = [];
+              const dGeo = new THREE.SphereGeometry(0.08, 12, 12);
+              for (let i = 0; i < 8; i++) {
+                const n = new THREE.Mesh(
+                  dGeo,
+                  new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x38bdf8 : 0xf59e0b })
+                );
+                n.userData = { angle: (i / 8) * Math.PI * 2, radius: 1.82, tilt: i % 2 === 0 ? 0.5 : -0.45 };
+                rig.add(n);
+                dataNodes.push(n);
+              }
+              rig.add(globe, core, orbitRing);
+              animHook = (t) => {
+                globe.rotation.y = t * 0.32;
+                globe.rotation.x = Math.sin(t * 0.25) * 0.16;
+                orbitRing.rotation.z = t * 0.25;
+                dataNodes.forEach(n => {
+                  const a = n.userData.angle + t * 0.65;
+                  n.position.set(Math.cos(a) * n.userData.radius, Math.sin(a) * n.userData.radius * n.userData.tilt, Math.sin(a) * n.userData.radius);
+                });
+              };
+              break;
+            }
+            case 'gyms': {
+              // Kinetic energy rings + forged core
+              const core = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(0.68, 0),
+                new THREE.MeshStandardMaterial({ color: accentColor, emissive: accentColor, emissiveIntensity: 0.32, metalness: 0.8, roughness: 0.22 })
+              );
+              const rings = [1.18, 1.56, 1.96].map((rad, idx) => {
+                const m = new THREE.Mesh(
+                  new THREE.TorusGeometry(rad, 0.045, 14, 64),
+                  new THREE.MeshStandardMaterial({ color: idx === 1 ? 0xf8fafc : accentColor, metalness: 0.85, roughness: 0.2 })
+                );
+                m.rotation.set(idx * 0.7, idx * 0.5, 0);
+                rig.add(m);
+                return m;
+              });
+              rig.add(core);
+              animHook = (t) => {
+                core.rotation.y = t * 0.8;
+                rings.forEach((r, idx) => {
+                  r.rotation.x += 0.008 * (idx + 1);
+                  r.rotation.y += 0.011 * (idx % 2 === 0 ? 1 : -1);
+                });
+              };
+              break;
+            }
+            default: {
+              // Architectural crystal prism + dual orbital highlight rings (hotels, real_estate, coaching, retail)
+              const prism = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.68, 1.04, 2.25, 6),
+                new THREE.MeshStandardMaterial({ color: accentColor, emissive: accentColor, emissiveIntensity: 0.22, metalness: 0.55, roughness: 0.16, flatShading: true, transparent: true, opacity: 0.78 })
+              );
+              const prismWire = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.72, 1.08, 2.30, 6),
+                new THREE.MeshBasicMaterial({ color: isDark ? 0xfde68a : 0x0f172a, wireframe: true, transparent: true, opacity: 0.34 })
+              );
+              const archRing = new THREE.Mesh(
+                new THREE.TorusGeometry(1.66, 0.036, 14, 64),
+                new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.18 })
+              );
+              archRing.rotation.set(1.18, 0.25, 0);
+              rig.add(prism, prismWire, archRing);
+              animHook = (t) => {
+                prism.rotation.y = t * 0.38;
+                prismWire.rotation.y = t * 0.38;
+                archRing.rotation.z = t * 0.28;
+              };
+              break;
+            }
+          }
+
+          let pointerX = 0, pointerY = 0, scrollFactor = 0;
+          if (!reduced) {
+            window.addEventListener('pointermove', (e) => {
+              pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+              pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+              if (e.touches && e.touches[0]) {
+                pointerX = (e.touches[0].clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+                pointerY = (e.touches[0].clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+              }
+            }, { passive: true });
+            window.addEventListener('scroll', () => {
+              scrollFactor = Math.min(1.5, (window.scrollY || 0) / 500);
+            }, { passive: true });
+          }
+
+          window.addEventListener('resize', updateRigLayout, { passive: true });
+
+          const startMs = performance.now();
+          function renderFrame(now) {
+            const elapsed = (now - startMs) * 0.001;
+            if (animHook) animHook(reduced ? 0.35 : elapsed);
+            if (!reduced) {
+              rig.rotation.y += (pointerX * 0.42 - rig.rotation.y) * 0.05;
+              rig.rotation.x += (-pointerY * 0.28 + scrollFactor * 0.32 - rig.rotation.x) * 0.05;
+            }
+            renderer.render(scene, camera);
+            if (!reduced) requestAnimationFrame(renderFrame);
+          }
+          renderFrame(performance.now());
+        } catch (_) {
+          start2DFallback();
+        }
+      }
+
+      const scheduleIdle = window.requestIdleCallback || function(cb) { return setTimeout(cb, 120); };
+      scheduleIdle(() => {
+        if (!hasWebGL()) {
+          start2DFallback();
+          return;
+        }
+        if (window.THREE) {
+          buildNicheScene(window.THREE);
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        s.async = true;
+        s.onload = () => {
+          if (window.THREE) buildNicheScene(window.THREE);
+          else start2DFallback();
+        };
+        s.onerror = () => start2DFallback();
+        document.head.appendChild(s);
+      });
+    })();
 
     if (reduced || !('IntersectionObserver' in window)) {
       forceVisible();
