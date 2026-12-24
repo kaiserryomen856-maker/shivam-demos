@@ -12,18 +12,18 @@
   <style>
     
     :root {
-      --bg: #FAF7F2;
+      --bg: #FAF6F0;
       --surface: #FFFFFF;
-      --surface-alt: #F3ECE3;
-      --text: #1C120E;
-      --muted: #6B584E;
+      --surface-alt: #F3ECE1;
+      --text: #1A120B;
+      --muted: #5C4B3E;
       --accent: #B8401E;
       --accent-ink: #FFFFFF;
-      --line: #E6DAD0;
-      --hero-bg: linear-gradient(145deg, #FBF8F3 0%, #EFE5D8 100%);
-      --hero-text: #1C120E;
-      --hero-muted: #5E4B41;
-      --badge-bg: rgba(184,64,30,0.12);
+      --line: #E5D9CA;
+      --hero-bg: #FAF6F0;
+      --hero-text: #1A120B;
+      --hero-muted: #5C4B3E;
+      --badge-bg: rgba(184,64,30,0.10);
       --badge-text: #9A3412;
       --hero-scrim: linear-gradient(180deg, rgba(28,18,14,0.06) 0%, rgba(28,18,14,0.52) 100%);
       --fallback-grad: linear-gradient(135deg, #3D2218 0%, #8C4A2F 100%);
@@ -77,7 +77,7 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.16);
     }
     .btn-ghost {
-      background: rgba(15,23,42,0.06); color: #1C120E; border-color: var(--line);
+      background: rgba(15,23,42,0.06); color: #1A120B; border-color: var(--line);
     }
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
@@ -93,7 +93,7 @@
     .tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
     input, select {
       width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 11px;
-      background: #F3ECE3; color: var(--text); font-family: inherit; font-size: 13px;
+      background: #F3ECE1; color: var(--text); font-family: inherit; font-size: 13px;
     }
     .sticky-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -173,6 +173,10 @@
       background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 62%);
       z-index: 3;
     }
+    @media (hover: none), (pointer: coarse) {
+      .tilt-card::after { display: none !important; }
+      .tilt-card { transform: none !important; }
+    }
     .tilt-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
     .agency-seal {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
@@ -223,11 +227,10 @@
     }
     .gallery-strip::-webkit-scrollbar { display: none; }
     .gallery-slide {
-      flex: 0 0 275px; scroll-snap-align: start; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--line, rgba(0,0,0,0.1)); background: var(--surface, #fff);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      flex: 0 0 265px; scroll-snap-align: start; border-radius: 12px; overflow: hidden;
+      background: transparent;
     }
-    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
+    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; border-radius: 12px; background: var(--fallback-grad, #1f2937); }
     .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stat-row {
       display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 12.5px;
@@ -373,22 +376,42 @@
     }
 
 
-    .section { padding: 28px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
-    .section-title { font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.08; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
-    .dish { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
-    .dish-visual { height: 168px; position: relative; overflow: hidden; background: var(--fallback-grad); }
-    .dish-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero .editorial-photo-frame { border-radius: 12px; box-shadow: none; }
+    .bleed-band {
+      width: 100vw; margin-left: calc(50% - 50vw); position: relative;
+      height: clamp(210px, 34vw, 340px); overflow: hidden;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .bleed-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bleed-caption {
+      position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 18px 22px; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.4px;
+      background: linear-gradient(180deg, rgba(16,12,8,0.06) 0%, rgba(16,12,8,0.68) 100%);
+    }
+    .section { padding: 34px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .section-title { font-size: clamp(1.7rem, 3.8vw, 2.35rem); line-height: 1.06; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 34px; }
+    @media (max-width: 760px) { .menu-grid { grid-template-columns: 1fr; gap: 0; } }
+    .dish {
+      background: transparent; border: none; border-bottom: 1px solid var(--line);
+      border-radius: 0; padding: 18px 0; display: flex; flex-direction: column; gap: 12px;
+    }
+    .dish-visual { height: 192px; position: relative; overflow: hidden; border-radius: 10px; background: var(--fallback-grad); }
+    .dish-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+    .dish:hover .dish-visual img { transform: scale(1.03); }
     .dish-badge { position: absolute; top: 10px; left: 10px; background: rgba(15,15,18,0.82); color: #FDE68A; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px); }
-    .dish-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .dish-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
-    .dish h3 { font-size: 16.5px; font-weight: 700; font-family: var(--body-font); }
-    .price { font-weight: 700; color: var(--accent); font-size: 16px; }
+    .dish-body { padding: 2px 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .dish-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .dish h3 { font-size: 17.5px; font-weight: 700; font-family: var(--body-font); }
+    .price { font-weight: 700; color: var(--accent); font-size: 16.5px; white-space: nowrap; }
     .veg-dot, .nonveg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
     .veg-dot { border: 1.5px solid #15803d; background: #15803d; }
     .nonveg-dot { border: 1.5px solid #b91c1c; background: #b91c1c; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 14px; }
+    .editorial-reserve {
+      padding: 26px 0 8px; border-top: 2px solid var(--text);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 16px; }
   </style>
 </head>
 <body class="has-sticky-bar">
@@ -417,7 +440,7 @@
         </div>
         <div>
           <div class="editorial-photo-frame hero-parallax" style="min-height:260px;">
-            <img src="https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Patna Café | Rooftop Café &amp; Dining — Signature Dining &amp; Kitchen Craft" onerror="this.style.display='none'" />
+            <img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Patna Café | Rooftop Café &amp; Dining — Signature Dining &amp; Kitchen Craft" onerror="this.style.display='none'" />
             <div class="editorial-photo-scrim"></div>
             <div class="editorial-photo-caption">
               <span>Signature Dining &amp; Kitchen Craft</span>
@@ -429,8 +452,15 @@
       </div>
     </div>
   </header>
+  <div class="bleed-band">
+    <img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Patna Café | Rooftop Café &amp; Dining — Full-Bleed Dining Atmosphere" onerror="this.style.display='none'" />
+    <div class="bleed-caption">
+      <span>ROOFTOP &amp; FINE DINING // PATNA</span>
+      <span>DIRECT TABLE ORDERING · ZERO COMMISSION</span>
+    </div>
+  </div>
   <main class="wrap">
-    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">From Our Kitchen &amp; Roastery</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Artisan Espresso &amp; Roasts" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Artisan Espresso &amp; Roasts</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Single-origin craft &amp; cold brews</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Chef Brunch &amp; Lounge" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Chef Brunch &amp; Lounge</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Freshly plated starters &amp; sourdough</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Zafrani Dum Biryani" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Zafrani Dum Biryani</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Aged basmati saffron aroma</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Heritage Clay-Pot Feast" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Heritage Clay-Pot Feast</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Slow-simmered royal classics</div></figcaption></figure></div></section>
+    <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">From Our Kitchen &amp; Terrace</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/1581384/pexels-photo-1581384.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rooftop Evening Ambience" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Rooftop Evening Ambience</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Candlelit terrace &amp; skyline seating</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Warm Lounge &amp; Bar" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Warm Lounge &amp; Bar</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Handcrafted mocktails &amp; twilight glow</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Chef&#x27;s Live Plating" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Chef&#x27;s Live Plating</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Freshly plated culinary creations</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Sunlit Fine Dining" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Sunlit Fine Dining</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Calm daytime brunch tables</div></figcaption></figure></div></section>
     <section id="menu" class="section reveal">
       <div class="section-head">
         <div>
@@ -450,10 +480,10 @@
     </section>
 
     <section id="book-table" class="section reveal">
-      <div class="card tilt-card">
+      <div class="editorial-reserve">
         <span style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.6px;">Zero Commission Direct Reservations</span>
         <h2 class="section-title" style="margin:4px 0 6px;">Instant Table &amp; Banquet Booking</h2>
-        <p style="font-size:13px;color:var(--muted);">Guests book directly with your host desk — zero third-party aggregator cuts.</p>
+        <p style="font-size:13.5px;color:var(--muted);">Guests book directly with your host desk — zero third-party aggregator cuts.</p>
         <div class="form-grid">
           <input id="bk-name" placeholder="Guest Name" />
           <input id="bk-guests" type="number" min="1" max="40" value="4" placeholder="Guests" />
@@ -574,11 +604,12 @@
 
   <script>
     const ITEMS = [
-      { id: 1, cat: 'starters', veg: true, tag: 'Bestseller', name: 'Charred Paneer Tikka Angara', desc: 'Smoked cottage cheese, saffron marinade & mint emulsion', price: 310, img: 'https://images.pexels.com/photos/4392998/pexels-photo-4392998.jpeg?auto=compress&cs=tinysrgb&w=1200' },
-      { id: 2, cat: 'starters', veg: false, tag: 'Chef Pick', name: 'Murgh Malai Seekh Platter', desc: 'Creamy cardamom grilled skewers served on sizzler cast iron', price: 360, img: 'https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200' },
-      { id: 3, cat: 'mains', veg: true, tag: 'Signature', name: 'Dal Heritage 24-Hour Makhani', desc: 'Slow-simmered black lentils finished with churned white butter & naan', price: 340, img: 'https://images.pexels.com/photos/7394819/pexels-photo-7394819.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 1, cat: 'starters', veg: true, tag: 'Bestseller', name: 'Charred Paneer Tikka Angara', desc: 'Smoked cottage cheese, saffron marinade & mint emulsion', price: 310, img: 'https://images.pexels.com/photos/31783383/pexels-photo-31783383.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 2, cat: 'starters', veg: false, tag: 'Chef Pick', name: 'Murgh Malai Seekh Platter', desc: 'Creamy cardamom grilled skewers served on sizzler cast iron', price: 360, img: 'https://images.pexels.com/photos/28902897/pexels-photo-28902897.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 3, cat: 'mains', veg: true, tag: 'Signature', name: 'Dal Heritage 24-Hour Makhani', desc: 'Slow-simmered black lentils finished with churned white butter & naan', price: 340, img: 'https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1200' },
       { id: 4, cat: 'mains', veg: false, tag: 'Royal Feast', name: 'Awadhi Zafrani Dum Biryani', desc: 'Aged basmati saffron rice, burani raita & roasted mirch salan', price: 430, img: 'https://images.pexels.com/photos/9738983/pexels-photo-9738983.jpeg?auto=compress&cs=tinysrgb&w=1200' },
-      { id: 5, cat: 'beverages', veg: true, tag: 'Refresher', name: 'Artisan Pour-Over & Saffron Latte', desc: 'Single-origin specialty brew or spiced saffron house cold elixir', price: 180, img: 'https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200' }
+      { id: 5, cat: 'beverages', veg: true, tag: 'Espresso Bar', name: 'Artisan Pour-Over & Saffron Latte', desc: 'Single-origin specialty brew or spiced saffron house latte', price: 180, img: 'https://images.pexels.com/photos/6747870/pexels-photo-6747870.jpeg?auto=compress&cs=tinysrgb&w=1200' },
+      { id: 6, cat: 'beverages', veg: true, tag: 'Cooler', name: 'Smoked Mint & Lime Mojito', desc: 'Hand-muddled garden mint, Gondhoraj lime & sparkling tonic', price: 160, img: 'https://images.pexels.com/photos/4051220/pexels-photo-4051220.jpeg?auto=compress&cs=tinysrgb&w=1200' }
     ];
     let activeCat = 'all', vegOnly = false, cart = {};
     function openDrawer() { document.getElementById('concierge-drawer').classList.add('open'); }
@@ -701,9 +732,11 @@
       }
     }
 
-    // 3D Perspective Card Tilt + Specular Sheen (delegated for static + dynamic cards)
+    // 3D Perspective Card Tilt + Specular Sheen (fine-pointer desktop only; never overlaps mobile touch inputs)
     (function initCardTilt3D() {
       if (reduced) return;
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover) return;
       let activeCard = null;
       function resetCard(card) {
         if (!card) return;
@@ -721,6 +754,7 @@
         card.style.setProperty('--sheen-op', '1');
       }
       document.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const card = e.target && e.target.closest ? e.target.closest('.tilt-card') : null;
         if (activeCard && activeCard !== card) resetCard(activeCard);
         activeCard = card;
@@ -729,7 +763,7 @@
       document.addEventListener('pointerleave', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
-      document.addEventListener('touchend', () => {
+      document.addEventListener('pointercancel', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
     })();
