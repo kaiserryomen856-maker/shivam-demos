@@ -150,6 +150,16 @@
     .niche-3d-stage {
       position: absolute; inset: 0; width: 100%; height: 100%;
       z-index: 1; pointer-events: none; display: block;
+      opacity: 0.65;
+    }
+    body.dark-theme .niche-3d-stage,
+    .hero-cinematic .niche-3d-stage {
+      opacity: 0.94;
+    }
+    @media (max-width: 820px) {
+      .niche-3d-stage { opacity: 0.34; }
+      body.dark-theme .niche-3d-stage,
+      .hero-cinematic .niche-3d-stage { opacity: 0.62; }
     }
     .tilt-card {
       position: relative; transform-style: preserve-3d;
@@ -703,6 +713,7 @@
           const rig = new THREE.Group();
           scene.add(rig);
 
+          const isMagazine = !!(canvas.closest('header') && canvas.closest('header').querySelector('.hero-grid-magazine'));
           const updateRigLayout = () => {
             const cw = canvas.clientWidth || window.innerWidth;
             const ch = canvas.clientHeight || 360;
@@ -710,11 +721,11 @@
             camera.updateProjectionMatrix();
             renderer.setSize(cw, ch, false);
             if (cw >= 820) {
-              rig.position.set(1.85, 0.0, 0);
+              rig.position.set(isMagazine ? -1.85 : 1.85, 0.0, 0);
               rig.scale.setScalar(1.0);
             } else {
-              rig.position.set(0.55, 0.22, -0.4);
-              rig.scale.setScalar(0.74);
+              rig.position.set(0.65, 0.35, -0.5);
+              rig.scale.setScalar(0.72);
             }
           };
           updateRigLayout();
@@ -801,8 +812,8 @@
               const ribGeo = new THREE.PlaneGeometry(4.2, 2.0, 26, 12);
               const ribBase = ribGeo.attributes.position.array.slice();
               const ribMat = new THREE.MeshStandardMaterial({
-                color: 0xd97706, emissive: 0x7c2d12, emissiveIntensity: 0.32,
-                side: THREE.DoubleSide, metalness: 0.32, roughness: 0.38, transparent: true, opacity: 0.66
+                color: 0xb45309, emissive: 0x7c2d12, emissiveIntensity: 0.25,
+                side: THREE.DoubleSide, metalness: 0.32, roughness: 0.42, transparent: true, opacity: 0.52
               });
               const ribbon = new THREE.Mesh(ribGeo, ribMat);
               ribbon.rotation.set(-0.62, 0.22, -0.2);
