@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivam Studio · Web &amp; QR Demos, AI Receptionists &amp; Motion Design</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2303040A'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2338BDF8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #03040A;
+      --surface: rgba(10, 14, 28, 0.72);
+      --glass: rgba(15, 22, 42, 0.56);
+      --line: rgba(255, 255, 255, 0.09);
+      --cyan: #38BDF8;
+      --gold: #F59E0B;
+      --emerald: #10B981;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+    .noise-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.035;
+      background-image: radial-gradient(rgba(255,255,255,0.85) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 3; }
+
+    /* Top Floating Glass Nav */
+    .nav-shell {
+      position: sticky; top: 14px; z-index: 40;
+      margin: 14px auto 0; max-width: 1220px; padding: 0 22px;
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px 18px; border-radius: 18px;
+      background: rgba(6, 9, 19, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Syne', 'Space Grotesk', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.8px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: radial-gradient(circle, #FFF, #38BDF8 60%, #0284C7);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+    }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #CBD5E1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 13px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; border: none; position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn.primary {
+      background: linear-gradient(135deg, #0284C7, #38BDF8);
+      color: #03101D; box-shadow: 0 10px 30px rgba(56, 189, 248, 0.32);
+    }
+    .btn.gold {
+      background: linear-gradient(135deg, #D97706, #F59E0B);
+      color: #1B0E02; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.28);
+    }
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.05); color: #E2E8F0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Full-Viewport Interactive 3D Hero */
+    .hero-stage {
+      position: relative; min-height: 90vh; display: flex; align-items: center;
+      padding: 46px 0 64px; overflow: hidden;
+    }
+    #hero-3d-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block;
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(circle at 65% 45%, transparent 18%, rgba(3,4,10,0.68) 68%, rgba(3,4,10,0.96) 100%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 34px; align-items: center; width: 100%;
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-seal {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.34);
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #7DD3FC;
+      letter-spacing: 0.7px;
+    }
+    .hero-seal i { width: 7px; height: 7px; border-radius: 999px; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); display: inline-block; }
+    h1.hero-title {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.55rem);
+      line-height: 0.98; letter-spacing: -0.03em; margin: 18px 0 16px;
+      background: linear-gradient(180deg, #FFFFFF 45%, #94A3B8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h1.hero-title em {
+      display: block; margin-top: 6px;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700;
+      font-size: 1.12em; letter-spacing: -0.01em;
+      background: linear-gradient(120deg, #38BDF8 0%, #F8FAFC 45%, #F59E0B 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      max-width: 590px; color: #CBD5E1; font-size: 16px; line-height: 1.65;
+    }
+    .hero-metrics {
+      display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .metric strong {
+      display: block; font-family: 'Space Grotesk', sans-serif; font-size: 22px; color: #F8FAFC;
+    }
+    .metric span {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); text-transform: uppercase;
+    }
+
+    /* Hero 3D Floating MacBook + iPhone Showreel Stage */
+    .device-stage {
+      perspective: 1200px; display: flex; justify-content: center; align-items: center; min-height: 390px;
+    }
+    .device-rig {
+      position: relative; width: 100%; max-width: 470px; height: 360px;
+      transform-style: preserve-3d;
+      transform: rotateY(-10deg) rotateX(6deg);
+      transition: transform 0.25s ease-out;
+    }
+    .macbook-frame {
+      position: absolute; right: 0; top: 18px; width: 88%; height: 252px;
+      border-radius: 18px; padding: 11px;
+      background: linear-gradient(145deg, rgba(22, 31, 56, 0.92), rgba(7, 10, 22, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 0 34px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(56, 189, 248, 0.14);
+      transform: translateZ(18px);
+    }
+    .macbook-screen {
+      width: 100%; height: 100%; border-radius: 10px; overflow: hidden;
+      background: radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.22), transparent 55%), #050814;
+      padding: 14px 16px 14px 108px; display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mac-bar { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #7DD3FC; }
+    .mac-dots span { display: inline-block; width: 7px; height: 7px; border-radius: 99px; margin-right: 4px; background: rgba(255,255,255,0.28); }
+    .mac-hero-preview {
+      padding: 12px; border-radius: 11px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .mac-hero-preview h4 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+    .mac-wave {
+      display: flex; align-items: flex-end; gap: 4px; height: 34px; margin-top: 10px;
+    }
+    .mac-wave span {
+      flex: 1; border-radius: 4px; background: linear-gradient(180deg, #38BDF8, #0284C7);
+      animation: barDance 1.4s ease-in-out infinite;
+    }
+    .mac-wave span:nth-child(2n) { background: linear-gradient(180deg, #F59E0B, #B45309); animation-delay: 0.22s; }
+    .mac-wave span:nth-child(3n) { animation-delay: 0.45s; }
+    @keyframes barDance { 0%, 100% { height: 28%; } 50% { height: 96%; } }
+
+    .iphone-frame {
+      position: absolute; left: -16px; bottom: 0; width: 164px; height: 292px;
+      border-radius: 28px; padding: 8px;
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.96), rgba(4, 7, 16, 0.98));
+      border: 1.5px solid rgba(245, 158, 11, 0.56);
+      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.22);
+      transform: translateZ(64px) rotateZ(-4deg);
+    }
+    .iphone-screen {
+      width: 100%; height: 100%; border-radius: 21px; overflow: hidden;
+      background: radial-gradient(circle at 50% 22%, rgba(245, 158, 11, 0.22), transparent 60%), #060913;
+      padding: 14px 11px; display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center;
+    }
+    .iphone-notch { width: 52px; height: 9px; border-radius: 99px; background: #000; margin: 0 auto; }
+    .kinetic-reel-word {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px; line-height: 1.15;
+      color: #FDE68A; text-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+      min-height: 44px; display: flex; align-items: center; justify-content: center;
+      padding: 0 4px; word-break: normal; overflow-wrap: normal;
+    }
+
+    /* Dual Kinetic Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 22, 0.72); overflow: hidden; padding: 13px 0; position: relative; z-index: 3;
+    }
+    .marquee-track {
+      display: flex; gap: 38px; white-space: nowrap; width: max-content;
+      animation: marqueeRun 28s linear infinite;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #7DD3FC; letter-spacing: 1px;
+    }
+    .marquee-track span.sep { color: var(--gold); }
+    @keyframes marqueeRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Section Headers */
+    .sec { padding: 82px 0; position: relative; z-index: 3; }
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+      letter-spacing: 1.2px; color: var(--cyan); text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: 'Syne', 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+      line-height: 1.08; margin: 10px 0 12px; letter-spacing: -0.02em;
+    }
+    .sec-sub { color: var(--muted); max-width: 650px; font-size: 15px; }
+
+    /* Interactive Before/After Drag Slider */
+    .ba-shell {
+      margin-top: 32px; border-radius: 24px; overflow: hidden; position: relative;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      height: 390px; user-select: none; cursor: ew-resize;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: #080C18;
+    }
+    .ba-layer {
+      position: absolute; inset: 0; padding: 34px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ba-after {
+      background: radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.22), transparent 52%),
+                  radial-gradient(circle at 20% 85%, rgba(245, 158, 11, 0.18), transparent 48%),
+                  #040712;
+      z-index: 1;
+    }
+    .ba-before {
+      background: linear-gradient(145deg, #1E2430, #161A22);
+      z-index: 2; clip-path: inset(0 50% 0 0);
+    }
+    .ba-badge {
+      display: inline-block; width: fit-content; padding: 5px 12px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    }
+    .ba-before .ba-badge { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45); color: #FCA5A5; }
+    .ba-after .ba-badge { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.48); color: #6EE7B7; align-self: flex-end; }
+    .ba-card-row {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: end;
+    }
+    .ba-mock-bad {
+      background: #272D3B; border: 2px dashed #475569; padding: 18px; border-radius: 8px; color: #94A3B8; font-size: 13px;
+    }
+    .ba-mock-good {
+      background: rgba(11, 18, 34, 0.82); border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 20px; border-radius: 16px; backdrop-filter: blur(16px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+    }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: linear-gradient(180deg, #38BDF8, #F59E0B);
+      z-index: 4; transform: translateX(-50%); pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 999px; z-index: 5;
+      background: rgba(6, 10, 22, 0.95); border: 2px solid #38BDF8;
+      color: #F8FAFC; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.6); pointer-events: none;
+    }
+
+    /* Interactive 3D-Tilt Live Work Showcase */
+    .showcase-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 34px;
+    }
+    @media (max-width: 900px) { .showcase-grid { grid-template-columns: 1fr; } }
+    .tilt-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card:hover {
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65), 0 0 32px rgba(56, 189, 248, 0.12);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .card-tag { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--cyan); font-weight: 700; }
+    .card-price { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FDE68A; font-weight: 700; }
+    .tilt-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 21px; }
+
+    /* Interactive Widget Sandboxes inside Showcase Cards */
+    .interactive-box {
+      background: rgba(4, 7, 16, 0.85); border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px; padding: 14px;
+    }
+    .tab-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip-btn {
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.06); color: #CBD5E1; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .chip-btn.active { background: rgba(56, 189, 248, 0.2); border-color: #38BDF8; color: #F8FAFC; }
+    .menu-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.03); margin-bottom: 6px; font-size: 12.5px;
+    }
+    .menu-add {
+      padding: 4px 10px; border-radius: 8px; border: none; background: #0284C7; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .bot-bubble {
+      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; color: #E2E8F0; min-height: 58px;
+    }
+    #motion-ad-canvas {
+      width: 100%; height: 155px; border-radius: 12px; display: block; background: #030612;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    /* Transparent Pricing Bento */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 32px;
+    }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      background: var(--glass); border: 1px solid var(--line); border-radius: 22px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      backdrop-filter: blur(20px);
+    }
+    .price-card.featured {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), rgba(10, 14, 28, 0.88));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .price-amt { font-family: 'Syne', sans-serif; font-size: 32px; color: #F8FAFC; }
+    .price-amt small { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: #CBD5E1; }
+    .price-list li::before { content: "✦ "; color: var(--cyan); }
+
+    .cta-banner {
+      margin-top: 56px; border-radius: 24px; padding: 34px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.14), rgba(8, 12, 26, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 28px 0 46px; margin-top: 58px;
+      color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <div class="nav-shell">
+    <nav class="nav">
+      <div class="brand"><span class="brand-dot"></span> SHIVAM <span>STUDIO</span></div>
+      <div class="nav-links">
+        <a href="#before-after">Before / After</a>
+        <a href="#work">Interactive Demos</a>
+        <a href="#pricing">INR &amp; Global Pricing</a>
+        <a class="btn primary" style="padding:9px 16px;font-size:12px;" href="https://wa.me/919999999999?text=Namaste%20Shivam%20Studio!%20Mujhe%203D%20Website%20/%20Motion%20Ad%20banwana%20hai." target="_blank" rel="noopener">Book 48h Concept Demo</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Viewport Interactive 3D Hero -->
+  <section class="hero-stage">
+    <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-seal"><i></i> AWWWARDS-GRADE MOTION STUDIO · PATNA &rarr; GLOBAL</span>
+          <h1 class="hero-title">SHIVAM STUDIO<em>WE ENGINEER DIGITAL GRAVITY.</em></h1>
+          <p class="hero-sub">Luxury Three.js web architecture, Apple-grade kinetic Motion Ads, zero-commission QR menus, and 24/7 Hinglish AI receptionists built for brands that refuse ordinary templates.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
+            <a class="btn primary mag-btn" href="https://wa.me/919999999999?text=Namaste%20Shivam%20Boss!%20Mujhe%20apne%20brand%20ke%20liye%2048h%20launch%20chahiye." target="_blank" rel="noopener">Start on WhatsApp &rarr;</a>
+            <a class="btn ghost mag-btn" href="#work">Test Live Sandboxes</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric"><strong>48 Hours</strong><span>Concept Preview SLA</span></div>
+            <div class="metric"><strong>0% Commission</strong><span>Direct WhatsApp Ordering</span></div>
+            <div class="metric"><strong>16-Pt DPDP</strong><span>India Compliance Built-In</span></div>
+          </div>
+        </div>
+
+        <!-- Live 3D Floating MacBook + iPhone Showreel Rig -->
+        <div class="device-stage" id="hero-device-stage">
+          <div class="device-rig" id="device-rig">
+            <div class="macbook-frame">
+              <div class="macbook-screen">
+                <div class="mac-bar">
+                  <div class="mac-dots"><span></span><span></span><span></span></div>
+                  <span>WEBGL // MOTION SHOWREEL</span>
+                </div>
+                <div class="mac-hero-preview">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#F59E0B;">SPATIAL ARCHITECTURE</div>
+                  <h4>Commission-Free Luxury Flagship</h4>
+                  <p style="font-size:11px;color:#94A3B8;margin-top:4px;">Interactive 3D menu, instant Razorpay/WhatsApp desk &amp; AI receptionist synced live.</p>
+                  <div class="mac-wave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="mac-bar"><span>STATUS: 60 FPS LIVE</span><span style="color:#10B981;">● 100% SCORE</span></div>
+              </div>
+            </div>
+            <div class="iphone-frame">
+              <div class="iphone-screen">
+                <div class="iphone-notch"></div>
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:8.5px;color:#38BDF8;letter-spacing:0.8px;">9:16 REELS ENGINE</div>
+                  <div class="kinetic-reel-word" id="hero-reel-word">STOP SCROLLING.</div>
+                </div>
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:11px;padding:7px;font-size:10px;color:#CBD5E1;">
+                  Swipe-stopping hooks &middot; 48h delivery
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kinetic Marquee -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span>THREE.JS WEBGL WEBSITES</span><span class="sep">✦</span>
+      <span>24/7 HINGLISH AI RECEPTIONISTS</span><span class="sep">✦</span>
+      <span>BRAND MOTION DESIGN ADS</span><span class="sep">✦</span>
+      <span>VIRAL 9:16 REELS &amp; SHORTS</span><span class="sep">✦</span>
+      <span>COMMISSION-FREE QR DINING</span><span class="sep">✦</span>
+      <span>16-PT INDIA DPDP COMPLIANT</span><span class="sep">✦</span>
+      <span>THREE.JS WEBGL WEBSITES</span><span class="sep">✦</span>
+      <span>24/7 HINGLISH AI RECEPTIONISTS</span><span class="sep">✦</span>
+      <span>BRAND MOTION DESIGN ADS</span><span class="sep">✦</span>
+      <span>VIRAL 9:16 REELS &amp; SHORTS</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- Interactive Drag Before / After Showcase -->
+  <section id="before-after" class="sec wrap reveal">
+    <span class="sec-kicker">01 // INTERACTIVE UPGRADE PROOF</span>
+    <h2 class="sec-title">Drag to Feel the Transformation.</h2>
+    <p class="sec-sub">Drag the split handle left or right to compare an ordinary local template/raw video against Shivam Studio's 3D Motion &amp; AI conversion architecture.</p>
+
+    <div class="ba-shell" id="before-after-stage" data-split="50" role="region" aria-label="Interactive Before and After Comparison">
+      <div class="ba-layer ba-after">
+        <span class="ba-badge">AFTER · SHIVAM STUDIO LUXURY 3D + MOTION</span>
+        <div class="ba-card-row">
+          <div>
+            <h3 style="font-family:'Syne',sans-serif;font-size:26px;">3.8x More Direct WhatsApp Bookings.</h3>
+            <p style="color:#CBD5E1;font-size:13.5px;margin-top:6px;">Editorial serif typography, 60fps WebGL aura, 24/7 Hinglish AI concierge &amp; zero third-party app commissions.</p>
+          </div>
+          <div class="ba-mock-good">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#38BDF8;">CONVERSION TELEMETRY</div>
+            <div style="font-size:20px;font-weight:800;margin:4px 0;color:#F8FAFC;">+284% Dwell Time</div>
+            <div style="font-size:12px;color:#6EE7B7;">✓ DPDP Consent &middot; ✓ 48h Launch &middot; ✓ Motion Reel Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-layer ba-before" id="ba-before-pane">
+        <span class="ba-badge">BEFORE · ORDINARY LOCAL SITE / RAW CLIP</span>
+        <div class="ba-card-row">
+          <div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;color:#CBD5E1;margin-bottom:10px;">Flat Boxes. Slow PDFs. Missed Night Leads.</h3>
+            <div class="ba-mock-bad">
+              <strong style="color:#E2E8F0;display:block;margin-bottom:4px;">Static Generic Template / Unedited Clip</strong>
+              Cluttered buttons, slow menu downloads, 28% aggregator commission bleed, zero AI follow-up after hours.
+            </div>
+          </div>
+          <div class="ba-mock-bad" style="opacity:0.7;">
+            <strong style="color:#FCA5A5;display:block;margin-bottom:4px;">0% Kinetic Hook Retention</strong>
+            Drop-off in the first 2.5 seconds with static text captions.
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-divider" id="ba-divider"></div>
+      <div class="ba-handle" id="ba-handle" aria-hidden="true">&harr;</div>
+    </div>
+  </section>
+
+  <!-- Interactive Live 3D Tilt Work Showcase -->
+  <section id="work" class="sec wrap reveal">
+    <span class="sec-kicker">02 // TEST LIVE INTERACTIVE BUILDS</span>
+    <h2 class="sec-title">Zero Static Promises. Click &amp; Play Below.</h2>
+
+    <div class="showcase-grid">
+      <!-- Card 1: Luxury QR Dining Menu Mini-Preview -->
+      <article class="tilt-card">
+        <div>
+          <div class="card-head">
+            <span class="card-tag">01 // QR DINING ARCHITECTURE</span>
+            <span class="card-price">₹4,999 – ₹14,999</span>
+          </div>
+          <h3>Commission-Free Luxury QR Menu</h3>
+          <div class="interactive-box" style="margin-top:12px;">
+            <div class="tab-chips">
+              <button type="button" class="chip-btn active" onclick="switchShowcaseMenu('sig', this)">Signature</button>
+              <button type="button" class="chip-btn" onclick="switchShowcaseMenu('drinks', this)">Mocktails</button>
+              <button type="button" class="chip-btn" onclick="switchShowcaseMenu('combo', this)">Table Combos</button>
+            </div>
+            <div id="qr-mini-list"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#FDE68A;">
+              <span>Live Cart Total: <strong id="qr-mini-total">₹0</strong></span>
+              <span style="color:#6EE7B7;">Instant WhatsApp Slip ✓</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: 24/7 Hinglish AI Receptionist Live Sandbox -->
+      <article class="tilt-card">
+        <div>
+          <div class="card-head">
+            <span class="card-tag">02 // 24/7 AI RECEPTIONIST</span>
+            <span class="card-price">₹4,000 setup + ₹1,500/mo</span>
+          </div>
+          <h3>Zero-API-Cost Hinglish Concierge</h3>
+          <div class="interactive-box" style="margin-top:12px;">
+            <div class="tab-chips">
+              <button type="button" class="chip-btn active" onclick="askPortfolioBot('pricing', this)">Fees &amp; Timings?</button>
+              <button type="button" class="chip-btn" onclick="askPortfolioBot('sla', this)">48h Launch SLA?</button>
+              <button type="button" class="chip-btn" onclick="askPortfolioBot('wa', this)">WhatsApp Sync?</button>
+            </div>
+            <div class="bot-bubble" id="portfolio-bot-reply">
+              <strong style="color:#38BDF8;">Bunny AI Concierge:</strong> Namaste! Zero API cost ke saath aapki site pe 24/7 Hinglish lead capture bot live rehta hai — seedha WhatsApp pe hot leads bhejta hai.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Apple / ChatGPT-Style Motion Ad Player -->
+      <article class="tilt-card">
+        <div>
+          <div class="card-head">
+            <span class="card-tag">03 // BRAND MOTION ADS</span>
+            <span class="card-price">₹6,000 – ₹18,000</span>
+          </div>
+          <h3>Motion Design Ads &amp; Launch Films</h3>
+          <div class="interactive-box" style="margin-top:12px;">
+            <canvas id="motion-ad-canvas" width="520" height="155"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#94A3B8;">REAL-TIME KINETIC CANVAS</span>
+              <button type="button" class="chip-btn active" onclick="replayMotionAd()">Replay Beat &orarr;</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Viral 9:16 Reels & YouTube Packaging -->
+      <article class="tilt-card">
+        <div>
+          <div class="card-head">
+            <span class="card-tag">04 // REELS &amp; GOOGLE MAPS GROWTH</span>
+            <span class="card-price">₹4,999 – ₹8,000 / mo</span>
+          </div>
+          <h3>Viral Reels &amp; Local Google Maps Growth</h3>
+          <div class="interactive-box" style="margin-top:12px;">
+            <div id="reel-hook-card" style="padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(56,189,248,0.12));border:1px solid rgba(245,158,11,0.38);text-align:center;">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#F59E0B;">RETENTION HOOK SIMULATOR</div>
+              <div id="reel-sim-text" style="font-family:'Syne',sans-serif;font-size:17px;margin:8px 0;color:#F8FAFC;">"Why 92% Local Brands Lose Walk-Ins..."</div>
+              <button type="button" class="chip-btn active" onclick="cycleReelHook()">Next Viral Hook Variant &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Transparent Pricing Bento -->
+  <section id="pricing" class="sec wrap reveal">
+    <span class="sec-kicker">03 // TRANSPARENT LAUNCH TIERS</span>
+    <h2 class="sec-title">Zero Hidden Retainers. Concept First.</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <span class="card-tag">STARTER LAUNCH</span>
+          <h3 style="margin-top:6px;">Luxury Website / QR System</h3>
+          <div class="price-amt" style="margin:12px 0;">₹4,999 <small>one-time (excl. GST)</small></div>
+          <ul class="price-list">
+            <li>Bespoke niche aesthetic + Ask Bunny AI</li>
+            <li>WhatsApp table/appointment order desk</li>
+            <li>16-Point India DPDP privacy &amp; consent</li>
+          </ul>
+        </div>
+        <a class="btn ghost" href="https://wa.me/919999999999?text=Starter%20Luxury%20Website%20QR%20Pack%20(4999)" target="_blank" rel="noopener">Lock Concept Preview</a>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <span class="card-tag" style="color:#FDE68A;">MOST POPULAR · AGENCY FLAGSHIP</span>
+          <h3 style="margin-top:6px;">3D Web + AI Chatbot + Motion Ad</h3>
+          <div class="price-amt" style="margin:12px 0;">₹12,999 <small>48h sprint bundle</small></div>
+          <ul class="price-list">
+            <li>Three.js WebGL interactive flagship site</li>
+            <li>24/7 Hinglish AI Receptionist embed</li>
+            <li>Custom 30s kinetic launch Motion Ad</li>
+          </ul>
+        </div>
+        <a class="btn gold" href="https://wa.me/919999999999?text=Flagship%203D%20Web%20AI%20Motion%20Ad%20Bundle%20(12999)" target="_blank" rel="noopener">Start Flagship Sprint &rarr;</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="card-tag">MONTHLY PARTNER</span>
+          <h3 style="margin-top:6px;">Reels + Maps + Growth Retainer</h3>
+          <div class="price-amt" style="margin:12px 0;">₹4,999 <small>/ month retainer</small></div>
+          <ul class="price-list">
+            <li>Same-day menu, offer &amp; batch updates</li>
+            <li>Weekly festive posters &amp; Viral Reels</li>
+            <li>Google Maps ranking + uptime shield</li>
+          </ul>
+        </div>
+        <a class="btn primary" href="https://wa.me/919999999999?text=Monthly%20Growth%20Retainer%20(4999)" target="_blank" rel="noopener">Activate Partner Slot</a>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <span class="card-tag" style="color:#6EE7B7;">RISK-FREE CONCEPT GUARANTEE</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin-top:4px;">Approve Your Live Preview Before Paying a Rupee.</h2>
+        <p style="color:#CBD5E1;font-size:13.5px;margin-top:4px;">Direct CEO WhatsApp desk + instant branded UPI invoice only once you love the build.</p>
+      </div>
+      <a class="btn gold" href="https://wa.me/919999999999?text=Namaste%20Shivam!%20Send%20me%20a%20free%20custom%203D%20concept%20demo." target="_blank" rel="noopener">Request Free 3D Concept &rarr;</a>
+    </div>
+
+    <footer>
+      <div>&copy; Shivam Studio · India Launch &amp; DPDP Act 2023 Compliant Digital Craft · Motion Design &amp; AI Automation</div>
+      <div>Transparent Billing (Excl. applicable GST) &middot; Grievance Desk: WhatsApp Direct</div>
+    </footer>
+  </section>
+
+  <script>
+    // 1. Three.js WebGL Interactive Hero Sculpture + Seamless Canvas 2D Fallback (reduced-motion safe)
+    (function initHero3D() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!canvas) return;
+      const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('pointermove', (e) => {
+        mouseX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2.0;
+        mouseY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2.0;
+        const rig = document.getElementById('device-rig');
+        if (rig) {
+          rig.style.transform = `rotateY(${(-10 + mouseX * 9).toFixed(2)}deg) rotateX(${(6 - mouseY * 7).toFixed(2)}deg)`;
+        }
+      });
+
+      function startFallback2D() {
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const pts = Array.from({ length: 72 }, (_, i) => ({
+          a: (i / 72) * Math.PI * 2,
+          r: 120 + (i % 5) * 42,
+          z: ((i % 7) - 3) * 28,
+          gold: i % 4 === 0
+        }));
+        let t = 0;
+        function draw2D() {
+          const w = canvas.width = canvas.clientWidth || window.innerWidth;
+          const h = canvas.height = canvas.clientHeight || 640;
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.68 + mouseX * 26;
+          const cy = h * 0.48 + mouseY * 18;
+
+          const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, 320);
+          grad.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
+          grad.addColorStop(0.5, 'rgba(245, 158, 11, 0.08)');
+          grad.addColorStop(1, 'rgba(3, 4, 10, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          t += 0.014;
+          for (let ring = 0; ring < 3; ring++) {
+            ctx.beginPath();
+            ctx.strokeStyle = ring === 1 ? 'rgba(245, 158, 11, 0.35)' : 'rgba(56, 189, 248, 0.34)';
+            ctx.lineWidth = 1.4;
+            ctx.ellipse(cx, cy, 150 + ring * 52, (95 + ring * 30), t * (ring % 2 ? -0.5 : 0.4), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          pts.forEach((p) => {
+            const ang = p.a + t * (p.gold ? -0.7 : 0.55);
+            const x = cx + Math.cos(ang) * p.r;
+            const y = cy + Math.sin(ang) * (p.r * 0.52) + Math.sin(t + p.a) * 18;
+            ctx.fillStyle = p.gold ? 'rgba(245, 158, 11, 0.85)' : 'rgba(56, 189, 248, 0.82)';
+            ctx.beginPath();
+            ctx.arc(x, y, p.gold ? 2.4 : 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          requestAnimationFrame(draw2D);
+        }
+        draw2D();
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
+      script.async = true;
+      script.onload = () => {
+        try {
+          if (!window.THREE) { startFallback2D(); return; }
+          const THREE = window.THREE;
+          const w = canvas.clientWidth || window.innerWidth;
+          const h = canvas.clientHeight || 680;
+          const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(48, w / Math.max(1, h), 0.1, 100);
+          camera.position.z = 7.5;
+
+          const group = new THREE.Group();
+          group.position.x = 1.3;
+          scene.add(group);
+
+          const coreGeo = new THREE.IcosahedronGeometry(1.55, 1);
+          const coreMat = new THREE.MeshStandardMaterial({
+            color: 0x0ea5e9, wireframe: true, emissive: 0x0284c7, emissiveIntensity: 0.55, metalness: 0.9, roughness: 0.15
+          });
+          const core = new THREE.Mesh(coreGeo, coreMat);
+          group.add(core);
+
+          const torusGeo = new THREE.TorusKnotGeometry(1.05, 0.24, 96, 16);
+          const torusMat = new THREE.MeshStandardMaterial({
+            color: 0xf59e0b, metalness: 0.95, roughness: 0.18, wireframe: true
+          });
+          const knot = new THREE.Mesh(torusGeo, torusMat);
+          group.add(knot);
+
+          const pCount = 260;
+          const pos = new Float32Array(pCount * 3);
+          for (let i = 0; i < pCount; i++) {
+            pos[i * 3] = (Math.random() - 0.5) * 14;
+            pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+            pos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.055, transparent: true, opacity: 0.78 }));
+          scene.add(particles);
+
+          scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+          const dir = new THREE.DirectionalLight(0x38bdf8, 2.2);
+          dir.position.set(4, 5, 6);
+          scene.add(dir);
+
+          window.addEventListener('resize', () => {
+            const nw = canvas.clientWidth || window.innerWidth;
+            const nh = canvas.clientHeight || 680;
+            camera.aspect = nw / Math.max(1, nh);
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh, false);
+          });
+
+          function animate() {
+            if (!reducedMotion) {
+              core.rotation.y += 0.0045;
+              core.rotation.x += 0.0022;
+              knot.rotation.y -= 0.006;
+              knot.rotation.z += 0.003;
+              group.rotation.y += ((mouseX * 0.45) - group.rotation.y) * 0.05;
+              group.rotation.x += ((-mouseY * 0.35) - group.rotation.x) * 0.05;
+              particles.rotation.y += 0.0012;
+            }
+            renderer.render(scene, camera);
+            if (!reducedMotion) requestAnimationFrame(animate);
+          }
+          animate();
+        } catch (_) {
+          startFallback2D();
+        }
+      };
+      script.onerror = () => startFallback2D();
+      document.head.appendChild(script);
+    })();
+
+    // 2. Interactive Before/After Drag Slider
+    (function initBeforeAfter() {
+      const stage = document.getElementById('before-after-stage');
+      const pane = document.getElementById('ba-before-pane');
+      const div = document.getElementById('ba-divider');
+      const handle = document.getElementById('ba-handle');
+      if (!stage || !pane || !div || !handle) return;
+      let dragging = false;
+
+      function setSplit(pct) {
+        const clamped = Math.max(8, Math.min(92, pct));
+        stage.dataset.split = clamped.toFixed(1);
+        pane.style.clipPath = `inset(0 ${(100 - clamped).toFixed(1)}% 0 0)`;
+        div.style.left = clamped.toFixed(1) + '%';
+        handle.style.left = clamped.toFixed(1) + '%';
+      }
+      function updateFromEvent(e) {
+        const rect = stage.getBoundingClientRect();
+        const x = (e.clientX || (e.touches && e.touches[0].clientX) || rect.left) - rect.left;
+        setSplit((x / Math.max(1, rect.width)) * 100);
+      }
+      stage.addEventListener('pointerdown', (e) => { dragging = true; updateFromEvent(e); });
+      window.addEventListener('pointermove', (e) => { if (dragging) updateFromEvent(e); });
+      window.addEventListener('pointerup', () => { dragging = false; });
+    })();
+
+    // 3. Interactive QR Menu Showcase
+    const _QR_DATA = {
+      sig: [['Truffle Paneer Tikka', 349], ['Awadhi Dum Biryani', 429]],
+      drinks: [['Smoked Kokum Cooler', 199], ['Saffron Rose Mojito', 229]],
+      combo: [['Royal Couple Feast', 899], ['Founder Banquet Box', 1299]]
+    };
+    let _qrTotal = 0;
+    function switchShowcaseMenu(cat, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = document.getElementById('qr-mini-list');
+      if (!list) return;
+      const rows = _QR_DATA[cat] || _QR_DATA.sig;
+      list.innerHTML = rows.map(([name, price]) =>
+        `<div class="menu-row"><span>${name} · ₹${price}</span><button type="button" class="menu-add" onclick="addQrDemo(${price})">+ Add</button></div>`
+      ).join('');
+    }
+    function addQrDemo(price) {
+      _qrTotal += price;
+      const el = document.getElementById('qr-mini-total');
+      if (el) el.textContent = '₹' + _qrTotal;
+    }
+    switchShowcaseMenu('sig');
+
+    // 4. Interactive 24/7 Hinglish AI Concierge Sandbox
+    const _BOT_REPLIES = {
+      pricing: 'Starter Luxury site ₹4,999 se start hoti hai aur AI Receptionist setup ₹4,000 + ₹1,500/mo — zero hidden charges.',
+      sla: 'Aapka custom Concept Preview sirf 48 hours mein ready milta hai — approve karne ke baad hi billing hoti hai.',
+      wa: 'Har visitor ka query aur booking lead real-time WhatsApp par formatted message bankar aata hai.'
+    };
+    function askPortfolioBot(key, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const box = document.getElementById('portfolio-bot-reply');
+      if (box) box.innerHTML = `<strong style="color:#38BDF8;">Bunny AI Concierge:</strong> ${_BOT_REPLIES[key] || _BOT_REPLIES.pricing}`;
+    }
+
+    // 5. Real-Time Kinetic Motion Ad Canvas Player
+    let _adTick = 0;
+    function replayMotionAd() { _adTick = 0; }
+    (function runMotionAdCanvas() {
+      const c = document.getElementById('motion-ad-canvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const words = ['BUILT FOR ATTENTION.', '60 FPS KINETIC UI.', 'CONVERT MORE LEADS.'];
+      function loop() {
+        const w = c.width, h = c.height;
+        ctx.fillStyle = '#030612';
+        ctx.fillRect(0, 0, w, h);
+        _adTick += 0.03;
+        const idx = Math.floor((_adTick / 2.2) % words.length);
+        const pulse = 0.5 + 0.5 * Math.sin(_adTick * 2.4);
+
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, 48 + pulse * 18, _adTick, _adTick + Math.PI * 1.3);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.beginPath();
+        ctx.arc(w * 0.5, h * 0.5, 62 + (1 - pulse) * 12, -_adTick * 1.4, -_adTick * 1.4 + Math.PI * 1.1);
+        ctx.stroke();
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '800 20px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(words[idx], w * 0.5, h * 0.54);
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // 6. Hero iPhone Reel Caption Loop & Hook Simulator
+    const _HERO_REEL = ['STOP SCROLLING.', '48H LAUNCH SLA.', 'BUILT TO CONVERT.'];
+    let _heroReelIdx = 0;
+    setInterval(() => {
+      _heroReelIdx = (_heroReelIdx + 1) % _HERO_REEL.length;
+      const el = document.getElementById('hero-reel-word');
+      if (el) el.textContent = _HERO_REEL[_heroReelIdx];
+    }, 1800);
+
+    const _HOOKS = [
+      '"Why 92% Local Brands Lose Walk-Ins..."',
+      '"3-Second Motion Hook That Tripled CTR."',
+      '"Zero Commission Orders in 48 Hours."'
+    ];
+    let _hookIdx = 0;
+    function cycleReelHook() {
+      _hookIdx = (_hookIdx + 1) % _HOOKS.length;
+      const el = document.getElementById('reel-sim-text');
+      if (el) el.textContent = _HOOKS[_hookIdx];
+    }
+
+    // 7. Scroll Reveal Choreography + 3D Card Tilt (instant fallback so zero section stays hidden)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    setTimeout(() => document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in')), 350);
+
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * -8;
+        card.style.transform = `perspective(900px) rotateX(${dy.toFixed(1)}deg) rotateY(${dx.toFixed(1)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  </script>
+</body>
+</html>
