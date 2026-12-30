@@ -7,8 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
   <style>
     
     :root {
@@ -173,6 +177,10 @@
       background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,0.22), transparent 62%);
       z-index: 3;
     }
+    @media (hover: none), (pointer: coarse) {
+      .tilt-card::after { display: none !important; }
+      .tilt-card { transform: none !important; }
+    }
     .tilt-card:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
     .agency-seal {
       display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border-radius: 999px;
@@ -223,11 +231,10 @@
     }
     .gallery-strip::-webkit-scrollbar { display: none; }
     .gallery-slide {
-      flex: 0 0 275px; scroll-snap-align: start; border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--line, rgba(0,0,0,0.1)); background: var(--surface, #fff);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      flex: 0 0 265px; scroll-snap-align: start; border-radius: 12px; overflow: hidden;
+      background: transparent;
     }
-    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; background: var(--fallback-grad, #1f2937); }
+    .gallery-slide-img { height: 176px; position: relative; overflow: hidden; border-radius: 12px; background: var(--fallback-grad, #1f2937); }
     .gallery-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .stat-row {
       display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 12.5px;
@@ -361,8 +368,8 @@
     .cookie-btn.accept { background: #10b981; color: #052e16; }
     .cookie-btn.essential { background: rgba(255,255,255,0.14); color: #f8fafc; }
     @media (max-width: 640px) {
-      .hero { padding: 22px 16px 30px; }
-      .hero .editorial-photo-frame { min-height: 170px !important; max-height: 195px; }
+      .hero { padding: 18px 16px 26px; }
+      .hero .editorial-photo-frame { min-height: 145px !important; max-height: 158px; }
       .cookie-banner { border-radius: 12px; padding: 8px 10px; width: 100%; justify-content: space-between; }
       .ask-bunny-fab { right: 14px; bottom: 14px; }
       body.has-sticky-bar .ask-bunny-fab { bottom: 70px; }
@@ -376,6 +383,53 @@
     .jwl-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
     .jwl-img { height: 155px; background: var(--fallback-grad); overflow: hidden; }
     .jwl-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    
+    .overt-stage {
+      margin-top: 26px; padding: 24px 18px; border-radius: 22px; overflow: hidden; max-width: 100%;
+      background: var(--surface-alt); border: 1px solid var(--line); position: relative;
+    }
+    .overt-topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .overt-rail-bar {
+      height: 5px; width: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.22), var(--accent), rgba(148,163,184,0.22));
+      margin-bottom: 14px;
+    }
+    .overt-viewport { overflow: hidden; width: 100%; cursor: grab; touch-action: pan-y; }
+    .overt-track { display: flex; gap: 16px; width: max-content; padding: 8px 4px 14px; perspective: 900px; }
+    .overt-piece {
+      width: min(245px, 68vw); flex-shrink: 0; border-radius: 18px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.09); cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease;
+      transform-style: preserve-3d; will-change: transform;
+    }
+    .overt-piece:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .overt-piece-hook { width: 18px; height: 10px; border: 2px solid var(--accent); border-bottom: none; border-radius: 99px 99px 0 0; margin: 10px auto 0; opacity: 0.7; }
+    .overt-piece-img { height: 158px; overflow: hidden; margin: 8px 10px 0; border-radius: 12px; background: var(--fallback-grad); }
+    .overt-piece-img img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .overt-detail {
+      display: none; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 20px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+    }
+    .overt-detail.open { display: grid; }
+    @media (max-width: 760px) { .overt-detail.open { grid-template-columns: 1fr; } }
+    .overt-detail-media { height: 240px; border-radius: 14px; overflow: hidden; background: var(--fallback-grad); }
+    .overt-detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .overt-variant-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    .overt-var-chip {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface-alt); color: var(--text); font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .overt-var-chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .overt-bag-pill {
+      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    
   </style>
 </head>
 <body class="">
@@ -386,7 +440,8 @@
         <span class="lg-dot" aria-hidden="true"></span>
         <span class="lg-brand-name">Shree Hari Jewellers</span>
       </div>
-      <div class="lg-actions">
+      <div class="lg-actions" style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="bunny-sfx-toggle" onclick="window.BunnySFX && window.BunnySFX.toggleMute(this)" aria-label="Toggle procedural sound effects" title="Toggle UI Sound Effects" style="padding:5px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.34);background:rgba(15,23,42,0.10);color:inherit;font-size:10.5px;font-weight:700;cursor:pointer;letter-spacing:0.4px;white-space:nowrap;">SFX: ON</button>
         <a class="lg-pill-link" href="#collections">Explore Collections</a>
       </div>
     </div>
@@ -430,6 +485,44 @@
   </header>
   <main class="wrap">
     <section class="reveal" style="margin-top:28px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;flex-wrap:wrap;"><h2 style="font-family:var(--display-font,Georgia,serif);font-size:clamp(1.4rem,3.4vw,2.05rem);">Showroom Vault &amp; Bridal Lookbook</h2><span style="font-size:11.5px;color:var(--muted,#64748b);font-weight:600;">Swipe gallery &rarr;</span></div><div class="gallery-strip"><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/2849742/pexels-photo-2849742.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Maharani 22K Temple Haar" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Maharani 22K Temple Haar</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Full HUID hallmark transparency</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/2732096/pexels-photo-2732096.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Certified Diamond Solitaires" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Certified Diamond Solitaires</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">VS-EF natural diamond certification</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/12197267/pexels-photo-12197267.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Rajwada Polki &amp; Jadau" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Rajwada Polki &amp; Jadau</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Hand-crafted bridal meenakari</div></figcaption></figure><figure class="gallery-slide"><div class="gallery-slide-img"><img src="https://images.pexels.com/photos/19564918/pexels-photo-19564918.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Private Bridal Vault" loading="lazy" onerror="this.style.display='none'" /></div><figcaption style="padding:11px 13px;"><div style="font-weight:700;font-size:13px;">Private Bridal Vault</div><div style="font-size:11.5px;color:var(--muted,#64748b);margin-top:2px;">Book private family viewing on WhatsApp</div></figcaption></figure></div></section>
+    
+    <section id="overt-rail-stage" class="overt-stage reveal" data-metaphor="overt-rail">
+      <div class="overt-topbar">
+        <div>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.8px;color:var(--accent);text-transform:uppercase;">VELVET DISPLAY RAIL // DRAG & PULL PIECE</span>
+          <h2 style="font-size:clamp(1.4rem,3.4vw,2.05rem);margin-top:2px;">Interactive Patna Vault Showcase</h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="tab" style="padding:6px 11px;font-size:11.5px;" onclick="overtRailStep(-1)" aria-label="Previous rail pieces">&larr;</button>
+          <button type="button" class="tab" style="padding:6px 11px;font-size:11.5px;" onclick="overtRailStep(1)" aria-label="Next rail pieces">&rarr;</button>
+          <a id="overt-bag-btn" class="overt-bag-pill" href="https://wa.me/917643990090?text=Namaste+Shree+Hari+Jewellers%21+Vault+bag+quote+chahiye." target="_blank" rel="noopener">BAG: 00</a>
+        </div>
+      </div>
+      <div class="overt-rail-bar" aria-hidden="true"></div>
+      <div id="overt-rail-view" class="overt-viewport">
+        <div id="overt-track" class="overt-track"></div>
+      </div>
+      <div id="overt-detail-view" class="overt-detail" aria-live="polite">
+        <div class="overt-detail-media" data-flip-id="overt-hero"><img id="ov-det-img" src="https://images.pexels.com/photos/2849742/pexels-photo-2849742.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Shree Hari Jewellers featured craft piece" /></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="overt-back-btn" class="tab" style="padding:6px 12px;font-size:11.5px;" onclick="closeOvertDetail()">&larr; BACK TO RAIL</button>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="tab" style="padding:6px 10px;font-size:11.5px;" onclick="cycleOvertDetail(-1)" aria-label="Previous item">&larr;</button>
+              <button type="button" class="tab" style="padding:6px 10px;font-size:11.5px;" onclick="cycleOvertDetail(1)" aria-label="Next item">&rarr;</button>
+            </div>
+          </div>
+          <div id="ov-det-code" style="font-size:11px;color:var(--accent);font-weight:700;margin-top:12px;"></div>
+          <h3 id="ov-det-title" style="font-size:24px;margin-top:4px;"></h3>
+          <p id="ov-det-sub" style="font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55;"></p>
+          <div class="overt-variant-row" id="ov-det-variants"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;">
+            <strong id="ov-det-price" style="font-size:20px;color:var(--accent);"></strong>
+            <button type="button" id="ov-add-bag-btn" class="btn btn-accent" onclick="addOvertToBag()">+ Add to WhatsApp Bag</button>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="collections" class="reveal" style="padding-top:26px;">
       <h2 style="font-size:clamp(1.6rem,3.6vw,2.2rem);">Signature Showroom Collections</h2>
       <div class="tabs" id="jwl-tabs">
@@ -441,7 +534,7 @@
       <div class="grid" id="jwl-grid"></div>
     </section>
 
-    <div class="card reveal tilt-card" id="showroom-apt" style="margin-top:24px;">
+    <div class="card reveal" id="showroom-apt" style="margin-top:24px;">
       <div>
         <span style="font-size:11px;color:var(--accent);font-weight:700;letter-spacing:0.6px;text-transform:uppercase;">Live Gold Rate &amp; Private Styling Desk</span>
         <h2 style="font-size:28px;margin-top:4px;">Request Today&apos;s Gold Quote or Showroom Appointment</h2>
@@ -531,7 +624,7 @@
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('updates')">Menu/Batch Updates</button>
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('support')">Monthly Support</button>
       </div>
-      <a class="ask-bunny-cta" href="https://wa.me/07643990090?text=Hi+Shree+Hari+Jewellers%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
+      <a class="ask-bunny-cta" href="https://wa.me/917643990090?text=Hi+Shree+Hari+Jewellers%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
         Talk to Founder / WhatsApp Booking &rarr;
       </a>
       <a class="ask-bunny-cta secondary" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+Shree+Hari+Jewellers+%28Patna%29+se+hain.+Hume+%27AI+Sales+Chatbot+Widget%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
@@ -589,9 +682,134 @@
       const nm = document.getElementById('jwl-name').value || 'Patron';
       const ct = document.getElementById('jwl-cat').value;
       const dt = document.getElementById('jwl-date').value || 'preferred date';
-      window.open(`https://wa.me/07643990090?text=${encodeURIComponent('Namaste Shree Hari Jewellers, ' + nm + ' here — inquiry for ' + ct + ' (' + dt + ')')}`, '_blank');
+      window.open(`https://wa.me/917643990090?text=${encodeURIComponent('Namaste Shree Hari Jewellers, ' + nm + ' here — inquiry for ' + ct + ' (' + dt + ')')}`, '_blank');
     }
     filterJewels('all', document.querySelector('#jwl-tabs .tab'));
+    
+    const OVERT_ITEMS = [{"id": "ov1", "code": "01 / 916 HUID", "title": "Maharani 22K Temple Haar", "sub": "Hand-carved heritage collar with certified purity seal", "price": 148500, "variants": ["22K BIS", "18K Rose", "Bridal Polki"], "img": "https://images.pexels.com/photos/2849742/pexels-photo-2849742.jpeg?auto=compress&cs=tinysrgb&w=1200"}, {"id": "ov2", "code": "02 / IGI VS-EF", "title": "Sovereign Solitaire Suite", "sub": "Certified natural diamond neckpiece crafted for milestones", "price": 112000, "variants": ["18K White", "18K Gold", "Platinum"], "img": "https://images.pexels.com/photos/2732096/pexels-photo-2732096.jpeg?auto=compress&cs=tinysrgb&w=1200"}, {"id": "ov3", "code": "03 / JADAU", "title": "Rajwada Kundan Choker", "sub": "Heirloom meenakari & uncut polki private vault edition", "price": 185000, "variants": ["22K BIS", "Bridal Set", "Custom Fit"], "img": "https://images.pexels.com/photos/12197267/pexels-photo-12197267.jpeg?auto=compress&cs=tinysrgb&w=1200"}, {"id": "ov4", "code": "04 / ATELIER", "title": "Kangana Heritage Bangles", "sub": "Micro-filigree gold bangles sized individually in-store", "price": 84000, "variants": ["2.4", "2.6", "2.8"], "img": "https://images.pexels.com/photos/19564918/pexels-photo-19564918.jpeg?auto=compress&cs=tinysrgb&w=1200"}];
+    let overtIdx = 0;
+    let overtVariant = OVERT_ITEMS[0].variants[0];
+    let overtBag = [];
+    let overtDragInstance = null;
+
+    function renderOvertTrack() {
+      const track = document.getElementById('overt-track');
+      if (!track) return;
+      track.innerHTML = OVERT_ITEMS.map((item, idx) => `
+        <article class="overt-piece" data-flip-id="ov-${item.id}" onclick="openOvertDetail(${idx})">
+          <div class="overt-piece-hook" aria-hidden="true"></div>
+          <div class="overt-piece-img"><img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div style="padding:12px 14px 16px;">
+            <div style="font-size:10.5px;color:var(--accent);font-weight:700;">${item.code}</div>
+            <h3 style="font-size:17px;margin-top:3px;">${item.title}</h3>
+            <div style="margin-top:6px;font-weight:700;font-size:13px;color:var(--accent);">₹${item.price.toLocaleString('en-IN')}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function _populateOvertDetail() {
+      const item = OVERT_ITEMS[overtIdx] || OVERT_ITEMS[0];
+      if (!item.variants.includes(overtVariant)) overtVariant = item.variants[0];
+      document.getElementById('ov-det-img').src = item.img;
+      document.getElementById('ov-det-img').alt = item.title;
+      document.getElementById('ov-det-code').textContent = item.code;
+      document.getElementById('ov-det-title').textContent = item.title;
+      document.getElementById('ov-det-sub').textContent = item.sub;
+      document.getElementById('ov-det-price').textContent = '₹' + item.price.toLocaleString('en-IN');
+      document.getElementById('ov-det-variants').innerHTML = item.variants.map(v => `
+        <button type="button" class="overt-var-chip ${v === overtVariant ? 'active' : ''}" onclick="selectOvertVariant('${v}')">${v}</button>
+      `).join('');
+    }
+
+    function selectOvertVariant(v) {
+      overtVariant = v;
+      if (window.BunnySFX) window.BunnySFX.tick();
+      _populateOvertDetail();
+    }
+
+    function openOvertDetail(idx) {
+      overtIdx = ((idx % OVERT_ITEMS.length) + OVERT_ITEMS.length) % OVERT_ITEMS.length;
+      overtVariant = OVERT_ITEMS[overtIdx].variants[0];
+      if (window.BunnySFX) window.BunnySFX.whoosh();
+      const rail = document.getElementById('overt-rail-view');
+      const det = document.getElementById('overt-detail-view');
+      if (!rail || !det) return;
+      const canFlip = typeof window.gsap !== 'undefined' && typeof window.Flip !== 'undefined';
+      const cardEl = document.querySelector(`[data-flip-id="ov-${OVERT_ITEMS[overtIdx].id}"]`);
+      let state = null;
+      if (canFlip && cardEl) {
+        try { state = window.Flip.getState(det); } catch (_) {}
+      }
+      _populateOvertDetail();
+      rail.style.display = 'none';
+      det.classList.add('open');
+      if (canFlip && state) {
+        try { window.Flip.from(det, { duration: 0.44, ease: 'power3.out' }); } catch (_) {}
+      }
+    }
+
+    function closeOvertDetail() {
+      if (window.BunnySFX) window.BunnySFX.whoosh();
+      const rail = document.getElementById('overt-rail-view');
+      const det = document.getElementById('overt-detail-view');
+      if (det) det.classList.remove('open');
+      if (rail) rail.style.display = 'block';
+    }
+
+    function cycleOvertDetail(delta) {
+      if (window.BunnySFX) window.BunnySFX.tick();
+      overtIdx = (overtIdx + delta + OVERT_ITEMS.length) % OVERT_ITEMS.length;
+      overtVariant = OVERT_ITEMS[overtIdx].variants[0];
+      _populateOvertDetail();
+    }
+
+    function addOvertToBag() {
+      const item = OVERT_ITEMS[overtIdx] || OVERT_ITEMS[0];
+      overtBag.push(`${item.title} (${overtVariant})`);
+      if (window.BunnySFX) window.BunnySFX.chime();
+      const btn = document.getElementById('overt-bag-btn');
+      if (btn) {
+        const padCount = String(overtBag.length).padStart(2, '0');
+        btn.textContent = `BAG: ${padCount} · Send WhatsApp`;
+        const msg = `Namaste Shree Hari Jewellers, main apni Vault Bag share kar raha hoon: ${overtBag.join(', ')}`;
+        btn.href = `https://wa.me/917643990090?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    function overtRailStep(dir) {
+      if (window.BunnySFX) window.BunnySFX.tick();
+      const vp = document.getElementById('overt-rail-view');
+      const track = document.getElementById('overt-track');
+      if (!vp || !track || typeof window.gsap === 'undefined') return;
+      const minX = Math.min(0, vp.clientWidth - track.scrollWidth);
+      const curX = Number(window.gsap.getProperty(track, 'x') || 0);
+      const nextX = Math.max(minX, Math.min(0, curX - dir * 240));
+      window.gsap.to(track, { x: nextX, duration: 0.42, ease: 'power3.out' });
+    }
+
+    window.initOvertRail = function() {
+      const vp = document.getElementById('overt-rail-view');
+      const track = document.getElementById('overt-track');
+      if (!vp || !track || typeof window.Draggable === 'undefined' || typeof window.gsap === 'undefined') return;
+      if (overtDragInstance) return;
+      let lastX = 0;
+      overtDragInstance = window.Draggable.create(track, {
+        type: 'x',
+        bounds: vp,
+        edgeResistance: 0.65,
+        onDrag: function() {
+          const vx = Math.max(-14, Math.min(14, (this.x - lastX) * 0.45));
+          lastX = this.x;
+          track.querySelectorAll('.overt-piece').forEach(p => { p.style.transform = `rotateY(${vx.toFixed(1)}deg)`; });
+        },
+        onDragEnd: function() {
+          if (window.BunnySFX) window.BunnySFX.tick();
+          track.querySelectorAll('.overt-piece').forEach(p => { p.style.transform = ''; });
+        }
+      });
+    };
+    renderOvertTrack();
     
   (function(){
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -601,6 +819,86 @@
       heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
       els.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
     };
+
+    // 0 KB Procedural Web Audio Synthesizer (lazily unlocked on first pointerdown)
+    (function initBunnySFX() {
+      let ctx = null;
+      let muted = false;
+      function ensureCtx() {
+        if (muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) {
+          try { ctx = new AC(); } catch (_) { return null; }
+        }
+        if (ctx.state === 'suspended') {
+          try { ctx.resume(); } catch (_) {}
+        }
+        return ctx;
+      }
+      window.addEventListener('pointerdown', () => { ensureCtx(); }, { once: true, passive: true });
+      window.BunnySFX = {
+        isMuted: () => muted,
+        toggleMute: (btn) => {
+          muted = !muted;
+          if (btn) btn.textContent = muted ? 'SFX: OFF' : 'SFX: ON';
+          return muted;
+        },
+        tick: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(640, ac.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(280, ac.currentTime + 0.045);
+            gain.gain.setValueAtTime(0.055, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + 0.05);
+            osc.connect(gain); gain.connect(ac.destination);
+            osc.start(); osc.stop(ac.currentTime + 0.055);
+          } catch (_) {}
+        },
+        whoosh: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const len = Math.floor(ac.sampleRate * 0.14);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            const src = ac.createBufferSource();
+            src.buffer = buf;
+            const filter = ac.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(420, ac.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(1450, ac.currentTime + 0.12);
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.06, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.14);
+            src.connect(filter); filter.connect(gain); gain.connect(ac.destination);
+            src.start();
+          } catch (_) {}
+        },
+        chime: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            [523.25, 659.25].forEach((freq, idx) => {
+              const t = ac.currentTime + idx * 0.055;
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.05, t);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.16);
+              osc.connect(gain); gain.connect(ac.destination);
+              osc.start(t); osc.stop(t + 0.17);
+            });
+          } catch (_) {}
+        }
+      };
+    })();
 
     function animateCounters() {
       if (reduced) return;
@@ -625,8 +923,25 @@
       if (reduced || typeof window.gsap === 'undefined') return false;
       try {
         const gsap = window.gsap;
+        const plugins = [];
+        if (typeof window.ScrollTrigger !== 'undefined') plugins.push(window.ScrollTrigger);
+        if (typeof window.Flip !== 'undefined') plugins.push(window.Flip);
+        if (typeof window.Draggable !== 'undefined') plugins.push(window.Draggable);
+        if (typeof window.Observer !== 'undefined') plugins.push(window.Observer);
+        if (plugins.length) gsap.registerPlugin(...plugins);
         if (typeof window.ScrollTrigger !== 'undefined') {
-          gsap.registerPlugin(window.ScrollTrigger);
+          window.ScrollTrigger.config({ ignoreMobileResize: true });
+        }
+        if (typeof window.Lenis !== 'undefined') {
+          try {
+            const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+            window.__bunnyLenis = lenis;
+            if (typeof window.ScrollTrigger !== 'undefined') {
+              lenis.on('scroll', window.ScrollTrigger.update);
+            }
+            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+          } catch (_) {}
         }
         if (heroEls.length) {
           gsap.fromTo(heroEls, { y: 20, opacity: 0 }, {
@@ -660,9 +975,11 @@
       }
     }
 
-    // 3D Perspective Card Tilt + Specular Sheen (delegated for static + dynamic cards)
+    // 3D Perspective Card Tilt + Specular Sheen (fine-pointer desktop only; never overlaps mobile touch inputs)
     (function initCardTilt3D() {
       if (reduced) return;
+      const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover) return;
       let activeCard = null;
       function resetCard(card) {
         if (!card) return;
@@ -680,6 +997,7 @@
         card.style.setProperty('--sheen-op', '1');
       }
       document.addEventListener('pointermove', (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
         const card = e.target && e.target.closest ? e.target.closest('.tilt-card') : null;
         if (activeCard && activeCard !== card) resetCard(activeCard);
         activeCard = card;
@@ -688,7 +1006,7 @@
       document.addEventListener('pointerleave', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
-      document.addEventListener('touchend', () => {
+      document.addEventListener('pointercancel', () => {
         if (activeCard) { resetCard(activeCard); activeCard = null; }
       }, { passive: true });
     })();
@@ -754,9 +1072,25 @@
         try {
           const w = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 390) || 390;
           const h = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 320) || 320;
+          const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.connection && navigator.connection.saveData);
+          const isMid = window.innerWidth <= 900;
+          // Adaptive DPR cap <= 1.5 desktop / 1.25 mid / 1.0 low-end (under 1.75 ceiling)
+          const dprCap = isLowEnd ? 1.0 : (isMid ? 1.25 : 1.5);
           const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
           renderer.setSize(w, h, false);
+          let isStageVisible = true;
+          canvas.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            isStageVisible = false;
+            start2DFallback();
+          }, false);
+          if ('IntersectionObserver' in window) {
+            const visIo = new IntersectionObserver((entries) => {
+              entries.forEach((en) => { isStageVisible = en.isIntersecting; });
+            }, { threshold: 0.05 });
+            visIo.observe(canvas);
+          }
 
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 100);
@@ -1054,6 +1388,10 @@
 
           const startMs = performance.now();
           function renderFrame(now) {
+            if (!isStageVisible && !reduced) {
+              requestAnimationFrame(renderFrame);
+              return;
+            }
             const elapsed = (now - startMs) * 0.001;
             if (animHook) animHook(reduced ? 0.35 : elapsed);
             if (!reduced) {
@@ -1110,6 +1448,9 @@
           heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; });
           animateCounters();
         }
+        if (typeof window.initOvertRail === 'function') window.initOvertRail();
+        if (typeof window.initKineticTray === 'function') window.initKineticTray();
+        if (typeof window.initWindroseStage === 'function') window.initWindroseStage();
       };
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', runMotion);
