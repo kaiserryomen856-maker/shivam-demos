@@ -1,0 +1,82 @@
+{
+  "slug": "electric-superbike",
+  "deploy_slug": "custom-electric-superbike",
+  "prompt": "3D interactive electric superbike launch website with scroll-morphing themes",
+  "brand_name": "Electric Superbike",
+  "tagline": "3D interactive electric superbike launch website with scroll-morphing themes",
+  "hero_kicker": "SPATIAL WEBGL2 EXPERIENCE \u00b7 2027 STUDIO",
+  "hero_headline": "Electric Superbike",
+  "hero_subheadline": "Interactive WebGL2 stage crafted from your brief: 3D interactive electric superbike launch website with scroll-morphing themes. Scroll to orbit, switch atmospheres, and book direct.",
+  "cta_primary": "Reserve Private Walkthrough",
+  "cta_secondary": "Explore Specs",
+  "whatsapp_phone": "919835467786",
+  "centerpiece_type": "superbike",
+  "asset_query": "electric superbike",
+  "themes": [
+    {
+      "label": "Track Carbon",
+      "bg": "#06080F",
+      "ink": "#F8FAFC",
+      "accent": "#38BDF8",
+      "surface": "rgba(11,16,30,0.78)"
+    },
+    {
+      "label": "Storm Titanium",
+      "bg": "#111622",
+      "ink": "#F1F5F9",
+      "accent": "#A3E635",
+      "surface": "rgba(18,24,38,0.80)"
+    },
+    {
+      "label": "Ember Launch",
+      "bg": "#14080A",
+      "ink": "#FFF7ED",
+      "accent": "#F97316",
+      "surface": "rgba(28,12,14,0.80)"
+    }
+  ],
+  "specs": [
+    {
+      "label": "Powertrain",
+      "value": "320 kW Axial Flux EV"
+    },
+    {
+      "label": "0-100 km/h",
+      "value": "2.4 Seconds"
+    },
+    {
+      "label": "Range",
+      "value": "340 km City / Track"
+    },
+    {
+      "label": "Chassis",
+      "value": "Forged Monocoque Carbon"
+    }
+  ],
+  "chapters": [
+    {
+      "kicker": "01 // SPATIAL HERO",
+      "title": "Electric Superbike",
+      "copy": "Engineered real-time PBR stage with studio lighting and zero-lag touch orbit for Electric Superbike.",
+      "bg_word": "ELECTRIC"
+    },
+    {
+      "kicker": "02 // SCROLL MORPH STAGE",
+      "title": "Adaptive Atmosphere & Telemetry",
+      "copy": "Smooth Lenis + GSAP ScrollTrigger transitions morph mood palettes and camera framing as prospects explore.",
+      "bg_word": "PRECISION"
+    },
+    {
+      "kicker": "03 // DIRECT CONVERSION",
+      "title": "Instant WhatsApp Concierge",
+      "copy": "Mobile-first 390x844 conversion drawer connects directly to WhatsApp for bookings, deposits, or inquiries.",
+      "bg_word": "LAUNCH"
+    }
+  ],
+  "assets": {
+    "tier": "tier1_procedural_pbr",
+    "hdri_path": "./models/env_1k.hdr",
+    "glb_path": "",
+    "license": "CC0 (Poly Haven 1K HDRI)"
+  }
+}
