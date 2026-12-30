@@ -7,8 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Observer.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js" defer></script>
   <style>
     
     :root {
@@ -364,8 +368,8 @@
     .cookie-btn.accept { background: #10b981; color: #052e16; }
     .cookie-btn.essential { background: rgba(255,255,255,0.14); color: #f8fafc; }
     @media (max-width: 640px) {
-      .hero { padding: 22px 16px 30px; }
-      .hero .editorial-photo-frame { min-height: 170px !important; max-height: 195px; }
+      .hero { padding: 18px 16px 26px; }
+      .hero .editorial-photo-frame { min-height: 145px !important; max-height: 158px; }
       .cookie-banner { border-radius: 12px; padding: 8px 10px; width: 100%; justify-content: space-between; }
       .ask-bunny-fab { right: 14px; bottom: 14px; }
       body.has-sticky-bar .ask-bunny-fab { bottom: 70px; }
@@ -412,6 +416,38 @@
       padding: 26px 0 8px; border-top: 2px solid var(--text);
     }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-top: 16px; }
+    
+    .kinetic-tray-stage {
+      --tray-bg: #18100C; --tray-ink: #FFF7ED; --tray-accent: #F59E0B;
+      background: var(--tray-bg); color: var(--tray-ink);
+      border-radius: 22px; padding: 26px 20px; margin-bottom: 24px;
+      position: relative; overflow: hidden; max-width: 100%;
+      transition: background-color 0.48s cubic-bezier(0.22,1,0.36,1), color 0.38s ease;
+    }
+    .kinetic-bg-word {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      font-family: var(--display-font, Georgia, serif);
+      font-size: clamp(3.6rem, 15vw, 14rem); font-weight: 800; line-height: 0.85;
+      letter-spacing: -0.04em; white-space: nowrap; opacity: 0.11; pointer-events: none; user-select: none;
+      color: var(--tray-accent);
+    }
+    .kinetic-tray-grid {
+      position: relative; z-index: 2; display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 22px; align-items: center;
+    }
+    @media (max-width: 760px) { .kinetic-tray-grid { grid-template-columns: 1fr; } }
+    .kinetic-tray-photo {
+      height: 230px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.22);
+    }
+    .kinetic-tray-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .kinetic-tray-dots { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+    .kinetic-dot {
+      width: 26px; height: 6px; border-radius: 999px; border: none; cursor: pointer;
+      background: rgba(255,255,255,0.26); transition: all 0.25s ease;
+    }
+    .kinetic-dot.active { width: 42px; background: var(--tray-accent); }
+    
   </style>
 </head>
 <body class="has-sticky-bar">
@@ -422,7 +458,8 @@
         <span class="lg-dot" aria-hidden="true"></span>
         <span class="lg-brand-name">Patna Café | Rooftop Café &amp; Dining</span>
       </div>
-      <div class="lg-actions">
+      <div class="lg-actions" style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="bunny-sfx-toggle" onclick="window.BunnySFX && window.BunnySFX.toggleMute(this)" aria-label="Toggle procedural sound effects" title="Toggle UI Sound Effects" style="padding:5px 9px;border-radius:999px;border:1px solid rgba(148,163,184,0.34);background:rgba(15,23,42,0.10);color:inherit;font-size:10.5px;font-weight:700;cursor:pointer;letter-spacing:0.4px;white-space:nowrap;">SFX: ON</button>
         <a class="lg-pill-link" href="#menu">Explore QR Menu</a>
       </div>
     </div>
@@ -475,6 +512,27 @@
         <button type="button" class="tab" onclick="filterMenu('mains', this)">Royal Mains</button>
         <button type="button" class="tab" onclick="filterMenu('beverages', this)">Artisan Drinks</button>
         <button type="button" class="tab" onclick="toggleVeg(this)" id="veg-btn">Pure Veg: OFF</button>
+      </div>
+      
+      <div id="kinetic-tray-stage" class="kinetic-tray-stage" data-metaphor="kinetic-tray">
+        <div id="kinetic-bg-word" class="kinetic-bg-word" aria-hidden="true">ANGARA</div>
+        <div class="kinetic-tray-grid">
+          <div class="kinetic-tray-photo">
+            <img id="kt-img" src="" alt="Featured signature dish" />
+          </div>
+          <div>
+            <span id="kt-tag" style="font-size:11px;font-weight:700;letter-spacing:0.9px;text-transform:uppercase;color:var(--tray-accent);">KINETIC TRAY // SWIPE OR TAP</span>
+            <h3 id="kt-title" style="font-size:clamp(1.5rem,3.6vw,2.2rem);margin-top:6px;">Charred Paneer Tikka Angara</h3>
+            <p id="kt-desc" style="font-size:13.5px;opacity:0.86;margin-top:8px;line-height:1.55;"></p>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;">
+              <strong id="kt-price" style="font-size:22px;color:var(--tray-accent);">₹310</strong>
+              <button type="button" class="btn btn-accent" style="background:var(--tray-accent);color:#111827;" onclick="addCurrentTrayDish()">+ Add to QR Order</button>
+              <button type="button" class="tab" style="padding:7px 12px;font-size:12px;background:rgba(255,255,255,0.12);color:inherit;border-color:rgba(255,255,255,0.22);" onclick="stepKineticTray(-1)" aria-label="Previous dish">&larr;</button>
+              <button type="button" class="tab" style="padding:7px 12px;font-size:12px;background:rgba(255,255,255,0.12);color:inherit;border-color:rgba(255,255,255,0.22);" onclick="stepKineticTray(1)" aria-label="Next dish">&rarr;</button>
+            </div>
+            <div class="kinetic-tray-dots" id="kt-dots"></div>
+          </div>
+        </div>
       </div>
       <div class="menu-grid" id="menu-grid"></div>
     </section>
@@ -570,7 +628,7 @@
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('updates')">Menu/Batch Updates</button>
         <button type="button" class="ask-bunny-chip" onclick="askBunnyTopic('support')">Monthly Support</button>
       </div>
-      <a class="ask-bunny-cta" href="https://wa.me/09771468481?text=Hi+Patna+Caf%C3%A9+%7C+Rooftop+Caf%C3%A9+%26+Dining%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
+      <a class="ask-bunny-cta" href="https://wa.me/919771468481?text=Hi+Patna+Caf%C3%A9+%7C+Rooftop+Caf%C3%A9+%26+Dining%2C+I+would+like+to+book+via+your+website+preview." target="_blank" rel="noopener">
         Talk to Founder / WhatsApp Booking &rarr;
       </a>
       <a class="ask-bunny-cta secondary" id="ask-bunny-wa-cta" href="https://wa.me/?text=Namaste+Shivam+Boss%21+Hum+Patna+Caf%C3%A9+%7C+Rooftop+Caf%C3%A9+%26+Dining+%28Patna%29+se+hain.+Hume+%27Luxury+Website+%2B+QR+Menu%27+demo+pasand+aaya+%E2%80%94+Haan%2C+Banwana+Hai%21+Setup+aur+price+details+bhejiye." target="_blank" rel="noopener">
@@ -598,7 +656,7 @@
         </div>
         <div id="drawer-items" style="margin-top:16px;font-size:14px;line-height:1.6;">Add dishes from the QR Menu to preview your direct WhatsApp order.</div>
       </div>
-      <a class="btn btn-accent" id="wa-order-btn" style="width:100%;margin-top:20px;background:#15803d;color:#fff;" href="https://wa.me/09771468481?text=Hi%20Patna+Caf%C3%A9+%7C+Rooftop+Caf%C3%A9+%26amp%3B+Dining%2C%20I%20would%20like%20to%20order%20from%20your%20QR%20Menu." target="_blank">Send Direct Order on WhatsApp</a>
+      <a class="btn btn-accent" id="wa-order-btn" style="width:100%;margin-top:20px;background:#15803d;color:#fff;" href="https://wa.me/919771468481?text=Hi%20Patna+Caf%C3%A9+%7C+Rooftop+Caf%C3%A9+%26amp%3B+Dining%2C%20I%20would%20like%20to%20order%20from%20your%20QR%20Menu." target="_blank">Send Direct Order on WhatsApp</a>
     </div>
   </div>
 
@@ -635,7 +693,7 @@
         ? lines.map(l => `<div style="padding:8px 0;border-bottom:1px solid #eee;">${l}</div>`).join('') + `<div style="margin-top:12px;font-weight:700;font-size:17px;">Total: ₹${total}</div>`
         : 'Add dishes from the QR Menu to preview your direct WhatsApp order.';
       const msg = lines.length ? `Hi Patna Café | Rooftop Café &amp; Dining, QR Menu Order: ${lines.join(', ')} | Total ₹${total}` : `Hi Patna Café | Rooftop Café &amp; Dining, I saw your QR Menu and want to place an order.`;
-      document.getElementById('wa-order-btn').href = `https://wa.me/09771468481?text=${encodeURIComponent(msg)}`;
+      document.getElementById('wa-order-btn').href = `https://wa.me/919771468481?text=${encodeURIComponent(msg)}`;
     }
     function bookTable() {
       if (!requireDpdpConsent('dpdp-rest', 'dpdp-rest-err')) return;
@@ -643,7 +701,7 @@
       const gs = document.getElementById('bk-guests').value || '2';
       const tm = document.getElementById('bk-time').value || '20:00';
       const msg = `Hi Patna Café | Rooftop Café &amp; Dining, table reservation request for ${nm} (${gs} guests) at ${tm}.`;
-      window.open(`https://wa.me/09771468481?text=${encodeURIComponent(msg)}`, '_blank');
+      window.open(`https://wa.me/919771468481?text=${encodeURIComponent(msg)}`, '_blank');
     }
     function renderMenu() {
       const list = ITEMS.filter(i => (activeCat === 'all' || i.cat === activeCat) && (!vegOnly || i.veg));
@@ -665,6 +723,71 @@
     }
     renderMenu();
     
+    const TRAY_MOODS = [
+      { word: 'ANGARA', bg: '#1F100C', ink: '#FFF7ED', accent: '#F97316' },
+      { word: 'MALAI', bg: '#161B15', ink: '#F7FEE7', accent: '#84CC16' },
+      { word: 'MAKHANI', bg: '#25130E', ink: '#FEF3C7', accent: '#F59E0B' },
+      { word: 'ZAFRANI', bg: '#1E1529', ink: '#FAF5FF', accent: '#EAB308' },
+      { word: 'ESPRESSO', bg: '#141110', ink: '#F5F5F4', accent: '#D97706' },
+      { word: 'MOJITO', bg: '#081C1B', ink: '#ECFDF5', accent: '#10B981' }
+    ];
+    let trayIdx = 0;
+
+    function renderKineticTray() {
+      const item = ITEMS[trayIdx] || ITEMS[0];
+      const mood = TRAY_MOODS[trayIdx % TRAY_MOODS.length];
+      const stage = document.getElementById('kinetic-tray-stage');
+      if (stage) {
+        stage.style.setProperty('--tray-bg', mood.bg);
+        stage.style.setProperty('--tray-ink', mood.ink);
+        stage.style.setProperty('--tray-accent', mood.accent);
+      }
+      const wordEl = document.getElementById('kinetic-bg-word');
+      if (wordEl) wordEl.textContent = mood.word;
+      const imgEl = document.getElementById('kt-img');
+      if (imgEl) { imgEl.src = item.img; imgEl.alt = item.name; }
+      document.getElementById('kt-tag').textContent = `TRAY 0${trayIdx + 1} // ${item.tag.toUpperCase()}`;
+      document.getElementById('kt-title').textContent = item.name;
+      document.getElementById('kt-desc').textContent = item.desc;
+      document.getElementById('kt-price').textContent = `₹${item.price}`;
+      const dots = document.getElementById('kt-dots');
+      if (dots) {
+        dots.innerHTML = ITEMS.map((it, idx) => `
+          <button type="button" class="kinetic-dot ${idx === trayIdx ? 'active' : ''}" onclick="setKineticTray(${idx})" aria-label="Select ${it.name}"></button>
+        `).join('');
+      }
+    }
+
+    function setKineticTray(idx) {
+      trayIdx = ((idx % ITEMS.length) + ITEMS.length) % ITEMS.length;
+      if (window.BunnySFX) window.BunnySFX.tick();
+      renderKineticTray();
+    }
+
+    function stepKineticTray(delta) {
+      setKineticTray(trayIdx + delta);
+      if (window.BunnySFX) window.BunnySFX.whoosh();
+    }
+
+    function addCurrentTrayDish() {
+      const item = ITEMS[trayIdx] || ITEMS[0];
+      addDish(item.id);
+      if (window.BunnySFX) window.BunnySFX.chime();
+    }
+
+    window.initKineticTray = function() {
+      const stage = document.getElementById('kinetic-tray-stage');
+      if (!stage || typeof window.Observer === 'undefined') return;
+      window.Observer.create({
+        target: stage,
+        type: 'touch,pointer',
+        tolerance: 32,
+        onLeft: () => stepKineticTray(1),
+        onRight: () => stepKineticTray(-1)
+      });
+    };
+    renderKineticTray();
+    
   (function(){
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const heroEls = document.querySelectorAll('.hero-anim');
@@ -673,6 +796,86 @@
       heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
       els.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; el.style.transform = 'none'; });
     };
+
+    // 0 KB Procedural Web Audio Synthesizer (lazily unlocked on first pointerdown)
+    (function initBunnySFX() {
+      let ctx = null;
+      let muted = false;
+      function ensureCtx() {
+        if (muted) return null;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) {
+          try { ctx = new AC(); } catch (_) { return null; }
+        }
+        if (ctx.state === 'suspended') {
+          try { ctx.resume(); } catch (_) {}
+        }
+        return ctx;
+      }
+      window.addEventListener('pointerdown', () => { ensureCtx(); }, { once: true, passive: true });
+      window.BunnySFX = {
+        isMuted: () => muted,
+        toggleMute: (btn) => {
+          muted = !muted;
+          if (btn) btn.textContent = muted ? 'SFX: OFF' : 'SFX: ON';
+          return muted;
+        },
+        tick: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(640, ac.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(280, ac.currentTime + 0.045);
+            gain.gain.setValueAtTime(0.055, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + 0.05);
+            osc.connect(gain); gain.connect(ac.destination);
+            osc.start(); osc.stop(ac.currentTime + 0.055);
+          } catch (_) {}
+        },
+        whoosh: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            const len = Math.floor(ac.sampleRate * 0.14);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            const src = ac.createBufferSource();
+            src.buffer = buf;
+            const filter = ac.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(420, ac.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(1450, ac.currentTime + 0.12);
+            const gain = ac.createGain();
+            gain.gain.setValueAtTime(0.06, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.14);
+            src.connect(filter); filter.connect(gain); gain.connect(ac.destination);
+            src.start();
+          } catch (_) {}
+        },
+        chime: () => {
+          const ac = ensureCtx();
+          if (!ac) return;
+          try {
+            [523.25, 659.25].forEach((freq, idx) => {
+              const t = ac.currentTime + idx * 0.055;
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t);
+              gain.gain.setValueAtTime(0.05, t);
+              gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.16);
+              osc.connect(gain); gain.connect(ac.destination);
+              osc.start(t); osc.stop(t + 0.17);
+            });
+          } catch (_) {}
+        }
+      };
+    })();
 
     function animateCounters() {
       if (reduced) return;
@@ -697,8 +900,25 @@
       if (reduced || typeof window.gsap === 'undefined') return false;
       try {
         const gsap = window.gsap;
+        const plugins = [];
+        if (typeof window.ScrollTrigger !== 'undefined') plugins.push(window.ScrollTrigger);
+        if (typeof window.Flip !== 'undefined') plugins.push(window.Flip);
+        if (typeof window.Draggable !== 'undefined') plugins.push(window.Draggable);
+        if (typeof window.Observer !== 'undefined') plugins.push(window.Observer);
+        if (plugins.length) gsap.registerPlugin(...plugins);
         if (typeof window.ScrollTrigger !== 'undefined') {
-          gsap.registerPlugin(window.ScrollTrigger);
+          window.ScrollTrigger.config({ ignoreMobileResize: true });
+        }
+        if (typeof window.Lenis !== 'undefined') {
+          try {
+            const lenis = new window.Lenis({ duration: 1.05, smoothWheel: true });
+            window.__bunnyLenis = lenis;
+            if (typeof window.ScrollTrigger !== 'undefined') {
+              lenis.on('scroll', window.ScrollTrigger.update);
+            }
+            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+          } catch (_) {}
         }
         if (heroEls.length) {
           gsap.fromTo(heroEls, { y: 20, opacity: 0 }, {
@@ -829,9 +1049,25 @@
         try {
           const w = canvas.clientWidth || (canvas.parentElement ? canvas.parentElement.clientWidth : 390) || 390;
           const h = canvas.clientHeight || (canvas.parentElement ? canvas.parentElement.clientHeight : 320) || 320;
+          const isLowEnd = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.connection && navigator.connection.saveData);
+          const isMid = window.innerWidth <= 900;
+          // Adaptive DPR cap <= 1.5 desktop / 1.25 mid / 1.0 low-end (under 1.75 ceiling)
+          const dprCap = isLowEnd ? 1.0 : (isMid ? 1.25 : 1.5);
           const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
           renderer.setSize(w, h, false);
+          let isStageVisible = true;
+          canvas.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            isStageVisible = false;
+            start2DFallback();
+          }, false);
+          if ('IntersectionObserver' in window) {
+            const visIo = new IntersectionObserver((entries) => {
+              entries.forEach((en) => { isStageVisible = en.isIntersecting; });
+            }, { threshold: 0.05 });
+            visIo.observe(canvas);
+          }
 
           const scene = new THREE.Scene();
           const camera = new THREE.PerspectiveCamera(44, w / Math.max(1, h), 0.1, 100);
@@ -1129,6 +1365,10 @@
 
           const startMs = performance.now();
           function renderFrame(now) {
+            if (!isStageVisible && !reduced) {
+              requestAnimationFrame(renderFrame);
+              return;
+            }
             const elapsed = (now - startMs) * 0.001;
             if (animHook) animHook(reduced ? 0.35 : elapsed);
             if (!reduced) {
@@ -1185,6 +1425,9 @@
           heroEls.forEach(el => { el.classList.add('in'); el.style.opacity = '1'; });
           animateCounters();
         }
+        if (typeof window.initOvertRail === 'function') window.initOvertRail();
+        if (typeof window.initKineticTray === 'function') window.initKineticTray();
+        if (typeof window.initWindroseStage === 'function') window.initWindroseStage();
       };
       if (document.readyState === 'loading') {
         window.addEventListener('DOMContentLoaded', runMotion);
